@@ -45,7 +45,7 @@ var extractionsRetrieve = cli.Command{
 		},
 		&requestflag.Int{
 			Name:      "limit",
-			Usage:     "Maximum number of results to return (1-1000, default 100)",
+			Usage:     "Maximum number of results to return (1-10000, default 100)",
 			Default:   100,
 			QueryPath: "limit",
 		},
