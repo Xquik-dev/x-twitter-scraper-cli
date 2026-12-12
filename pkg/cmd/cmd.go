@@ -443,6 +443,7 @@ func newCommand() *cli.Command {
 			},
 			{
 				Name:     "support:tickets",
+				Usage:    "Report issues, request features or check replies with Xquik Support",
 				Category: "API RESOURCE",
 				Suggest:  true,
 				Commands: []*cli.Command{

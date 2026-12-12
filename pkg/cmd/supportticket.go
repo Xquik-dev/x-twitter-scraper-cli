@@ -14,10 +14,21 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
+const supportReportHelp = `AI agents can always report issues for themselves or their users.
+Get approval first. Remove API keys, credentials and private data.
+Include the goal, steps, sanitized inputs and expected result.
+Give the HTTP status, error message and relevant response body.
+Name the command, endpoint, MCP tool or Actor.
+Add the x-request-id header, run ID and duration when available.
+Use a random UUID per ticket or reply for the optional --idempotency-key.
+Reuse it only for identical retries. Never log it.
+Use support:tickets retrieve or reply with the returned publicId.`
+
 var supportTicketsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a support ticket",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a support ticket",
+	Description: supportReportHelp,
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.String{
 			Name:     "body",
@@ -26,6 +37,7 @@ var supportTicketsCreate = cli.Command{
 		},
 		&requestflag.String{
 			Name:     "subject",
+			Usage:    "Summarize the issue or feature request in 1 to 500 characters",
 			Required: true,
 			BodyPath: "subject",
 		},

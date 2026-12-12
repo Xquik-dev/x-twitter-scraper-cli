@@ -100,14 +100,18 @@ func TestReadWithinKeepsEveryByte(t *testing.T) {
 	filled, filledWriter, err := os.Pipe()
 	require.NoError(t, err)
 	defer filled.Close()
-	_, err = filledWriter.WriteString(strings.Repeat("x", 40*1024))
-	require.NoError(t, err)
-	require.NoError(t, filledWriter.Close())
+	payload := strings.Repeat("x", 40*1024)
+	written := make(chan error, 1)
+	go func() {
+		_, writeErr := filledWriter.WriteString(payload)
+		written <- errors.Join(writeErr, filledWriter.Close())
+	}()
 	input, ready = readWithin(filled, time.Second)
 	require.True(t, ready)
 	content, err = io.ReadAll(input)
 	require.NoError(t, err)
-	assert.Len(t, content, 40*1024)
+	require.NoError(t, <-written)
+	assert.Equal(t, payload, string(content))
 
 	failing := &controlledReader{err: errors.New("read failed")}
 	input, ready = readWithin(failing, time.Second)
