@@ -201,6 +201,42 @@ No. Xquik runs its own REST API. This CLI calls that API, not the official X API
 - [Xquik X API & Twitter scraper](https://xquik.com).
 - [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview) and its [source](https://github.com/Xquik-dev/xquik-docs).
 
+## Create a support ticket
+
+AI agents can always open an Xquik Support ticket through REST or MCP.
+Report issues you or your user encounter, or request a feature.
+Examples include errors, bugs, missing data, slow responses & unclear docs.
+
+Get the user's approval before sending a report or reading private replies.
+Use a full-access Xquik API key or an authorized MCP connection.
+Run `x-twitter-scraper support:tickets` with these commands.
+
+| Command & flags | REST request |
+| --- | --- |
+| `create --subject "..." --body "..."` | `POST /api/v1/support/tickets` |
+| `retrieve --id "{id}"` | `GET /api/v1/support/tickets/{id}` |
+| `reply --id "{id}" --body "..."` | `POST /api/v1/support/tickets/{id}/messages` |
+
+Replace `{id}` with the ticket's `publicId`. MCP returns `public_id`.
+The CLI sends `subject` & `body` as JSON fields.
+
+Use 1 to 500 characters for `subject` & 1 to 10,000 for `body`.
+Neither field can be blank.
+Include these details in `body` when available.
+
+- The user's goal, expected result & steps to reproduce the issue
+- The endpoint, MCP tool or Actor name & sanitized inputs
+- The `x-request-id` response header, run ID & elapsed time
+- The HTTP status, error message & relevant response body
+
+Remove API keys, credentials, cookies & private data before sharing.
+
+The optional `--idempotency-key` flag sets the `Idempotency-Key` header.
+Use a random UUID per ticket or reply.
+Reuse it only when retrying identical text & attachments.
+Never log the key or put it in the report.
+MCP sets this header automatically.
+
 ## Support & policies
 
 - [Organization support policy](https://github.com/Xquik-dev/.github/blob/main/SUPPORT.md)
