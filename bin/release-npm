@@ -31,6 +31,13 @@ for argument in "$@"; do
   case "$argument" in
     --dry-run) mode=dry-run ;;
     --check) mode=check ;;
+    --github-actions)
+      if [[ $# != 1 ]]; then
+        echo "Use --github-actions on its own." >&2
+        exit 2
+      fi
+      mode=github-actions
+      ;;
     *)
       echo "Unknown option $argument. Run bin/release-npm, bin/release-npm --dry-run or bin/release-npm --check." >&2
       exit 2
@@ -52,7 +59,13 @@ for tool in bun curl gh git jq shasum tar unzip; do
   command -v "$tool" >/dev/null 2>&1 || refuse "$tool is not installed. Install it, then rerun."
 done
 
-if [[ "$mode" != dry-run ]]; then
+if [[ "$mode" == github-actions ]]; then
+  [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_REPOSITORY:-}" == "$repository" ]] ||
+    refuse "Use --github-actions in the release workflow for $repository."
+  command -v npm >/dev/null 2>&1 || refuse "Install npm before publishing from GitHub Actions."
+  token="${NODE_AUTH_TOKEN:-}"
+  unset NODE_AUTH_TOKEN
+elif [[ "$mode" != dry-run ]]; then
   step "Checking the Keychain item of the npm token"
   [[ -n "${NPM_KEYCHAIN_SERVICE:-}" && -n "${NPM_KEYCHAIN_ACCOUNT:-}" ]] ||
     refuse "Set NPM_KEYCHAIN_SERVICE and NPM_KEYCHAIN_ACCOUNT to the Keychain item of the npm token, then rerun."
@@ -75,11 +88,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
-if [[ "$mode" == publish ]]; then
+if [[ "$mode" != dry-run ]]; then
   step "Checking that the working tree is clean"
   [[ -z "$(git status --porcelain)" ]] ||
     refuse "The working tree has changes. Commit or remove them, then rerun."
+fi
 
+if [[ "$mode" == publish ]]; then
   step "Checking that main is checked out"
   [[ "$(git symbolic-ref --quiet --short HEAD || true)" == main ]] ||
     refuse "The current branch is not main. Switch to main, then rerun."
@@ -98,6 +113,13 @@ version="$(jq -er '."."' .release-please-manifest.json)" ||
   refuse "Version $version is not a semantic version. Fix .release-please-manifest.json, then rerun."
 readonly version
 readonly tag="v$version"
+
+if [[ "$mode" == github-actions ]]; then
+  [[ "${RELEASE_TAG:-}" == "$tag" && "$(git rev-parse HEAD)" == "$(git rev-parse --verify "refs/tags/$tag^{commit}")" ]] ||
+    refuse "Check out the release tag $tag before publishing to npm."
+  git merge-base --is-ancestor HEAD origin/main ||
+    refuse "Merge the release commit into main before publishing to npm."
+fi
 
 step "Checking that GitHub release $tag is published"
 lookup="$(gh api "repos/$repository/releases/tags/$tag" 2>&1)" ||
@@ -250,14 +272,26 @@ if ((${#missing[@]} == 0)); then
   exit 0
 fi
 
-token="$(security find-generic-password -s "$NPM_KEYCHAIN_SERVICE" -a "$NPM_KEYCHAIN_ACCOUNT" -w)" ||
-  refuse "The Keychain did not return the npm token. Unlock the Keychain, then rerun."
+if [[ "$mode" == publish ]]; then
+  token="$(security find-generic-password -s "$NPM_KEYCHAIN_SERVICE" -a "$NPM_KEYCHAIN_ACCOUNT" -w)" ||
+    refuse "The Keychain did not return the npm token. Unlock the Keychain, then rerun."
+fi
+
+publish_package() (
+  local tarball="$tarballs/$1-$version.tgz"
+  cd -- "$packages/$1" || return 1
+  if [[ "$mode" == github-actions ]]; then
+    NODE_AUTH_TOKEN="$token" npm publish --provenance --access public --ignore-scripts \
+      --tag "$dist_tag" --registry "$registry" "$tarball"
+  else
+    NPM_CONFIG_TOKEN="$token" bun publish "$tarball" \
+      --access public --tag "$dist_tag" --registry "$registry"
+  fi
+)
 
 step "Publishing ${#missing[@]} npm packages with the $dist_tag tag"
 for name in "${missing[@]}"; do
-  (cd -- "$packages/$name" &&
-    NPM_CONFIG_TOKEN="$token" bun publish "$tarballs/$name-$version.tgz" \
-      --access public --tag "$dist_tag" --registry "$registry") ||
+  publish_package "$name" ||
     refuse "npm did not take $name@$version. Fix the errors above, then rerun to skip what npm has."
   published=false
   for ((attempt = 0; attempt < 30; attempt++)); do

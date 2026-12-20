@@ -102,6 +102,7 @@ EOF
 #!/bin/sh
 case "$1 $2" in
   "pm pack")
+    [ -z "${NODE_AUTH_TOKEN:-}" ] || exit 98
     filename=""
     previous=""
     for argument in "$@"; do
@@ -286,6 +287,64 @@ x-twitter-scraper-cli with the expected token" "$(log_of published)" "the publis
 security find-generic-password -s test-npm-service -a test-npm-account -w" "$(log_of order | grep '^security')" "the Keychain reads"
   assert_not_contains "$(log_of publish-arguments)" "$test_token" "the publish arguments"
   assert_not_contains "$run_stdout$run_stderr" "$test_token" "the output"
+}
+
+actions_env() {
+  sandbox_git checkout --quiet --detach "$1"
+  run_env+=("GITHUB_ACTIONS=true" "GITHUB_REPOSITORY=Xquik-dev/x-twitter-scraper-cli" "RELEASE_TAG=$1")
+  fake npm <<'EOF'
+#!/bin/sh
+set -eu
+[ "$1" = publish ] || exit 97
+for argument in "$@"; do tarball="$argument"; done
+name="$(tar -xzOf "$tarball" package/package.json | jq -r .name)"
+echo "$*" >>"$FAKE_LOGS/publish-arguments"
+case "${NODE_AUTH_TOKEN:-}" in
+  "") echo "$name with OIDC" ;;
+  npm_test_token_for_release_npm) echo "$name with the fallback token" ;;
+  *) exit 98 ;;
+esac >>"$FAKE_LOGS/published"
+EOF
+}
+
+test_actions_publish_the_missing_platforms_before_the_launcher_with_provenance() {
+  prepare_npm
+  actions_env v1.2.3
+  run_env+=("FAKE_NPM_HAS=x-twitter-scraper-cli-linux-x64")
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 0 "$run_status" "the exit code"
+  assert_not_contains "$(log_of order)" "security " "the steps"
+  assert_not_contains "$(log_of published)" "x-twitter-scraper-cli-linux-x64" "the published packages"
+  assert_contains "$(log_of published)" "x-twitter-scraper-cli-win32-arm64 with OIDC" "the published packages"
+  assert_ends_with "$(log_of published)" "x-twitter-scraper-cli with OIDC" "the published packages"
+  assert_equal 9 "$(grep -c '^publish --provenance --access public --ignore-scripts --tag latest ' "$sandbox_logs/publish-arguments")" "the npm publishes"
+}
+
+test_actions_send_the_fallback_token_only_to_npm_and_keep_prereleases_off_latest() {
+  prepare_npm 1.3.0-beta.1
+  actions_env v1.3.0-beta.1
+  run_env+=("NODE_AUTH_TOKEN=$test_token")
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 0 "$run_status" "the exit code"
+  assert_ends_with "$(log_of published)" "x-twitter-scraper-cli with the fallback token" "the published packages"
+  assert_contains "$(log_of publish-arguments)" "--tag next" "the publish arguments"
+  assert_not_contains "$(log_of publish-arguments)$run_stdout$run_stderr" "$test_token" "the arguments and output"
+}
+
+test_actions_refuse_a_different_commit_before_downloading_any_archive() {
+  prepare_npm
+  actions_env v1.2.3
+  sandbox_git commit --quiet --allow-empty --message "Another commit"
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 1 "$run_status" "the exit code"
+  assert_contains "$run_stderr" "Check out the release tag v1.2.3" "stderr"
+  assert_equal "" "$(log_of order)" "the steps"
 }
 
 test_a_rerun_skips_the_versions_npm_already_has() {

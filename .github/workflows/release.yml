@@ -1,0 +1,138 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag on main, such as v1.2.3
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'Xquik-dev/x-twitter-scraper-cli' && github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.release.outputs.commit }}
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Validate the release tag
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]
+          [[ "$GITHUB_REF" == "refs/tags/$TAG" || "$GITHUB_REF" == refs/heads/main ]]
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the release commit and version
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            [[ "$(git rev-parse HEAD)" == "$(git rev-parse "$GITHUB_SHA^{commit}")" ]]
+          fi
+          version=$(jq -er '."."' .release-please-manifest.json)
+          [[ "$TAG" == "v$version" ]]
+          grep -Fq "const Version = \"$version\"" pkg/cmd/version.go
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false) | .tag_name' > "$RUNNER_TEMP/published"
+          if grep -Fxq "$TAG" "$RUNNER_TEMP/published"; then
+            echo "GitHub already has release $TAG."
+            exit 0
+          fi
+          awk -v version="$version" '/^## / { if (found) exit; found = ($2 == version); next } found' \
+            CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: steps.release.outputs.publish == 'true'
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Test and audit the release
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          go test -race ./...
+          ./scripts/audit
+
+      - name: Build and upload the draft with GoReleaser
+        if: steps.release.outputs.publish == 'true'
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          version: v2.20.6
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GORELEASER_CURRENT_TAG: ${{ env.TAG }}
+
+      - name: Verify the build and every draft asset before publishing
+        if: steps.release.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version=${TAG#v}
+          ./bin/check-release-debug-info
+          ./bin/check-release-archives
+          sums="x-twitter-scraper_${version}_checksums.txt"
+          ./scripts/release-listing "$version" "$RUNNER_TEMP/notes.md"
+          (cd dist && { cat "$sums"; sha256sum "$sums"; }) | LC_ALL=C sort > "$RUNNER_TEMP/expected"
+          gh release view "$TAG" --json isDraft,assets |
+            jq -er 'select(.isDraft) | .assets[] | (.digest | ltrimstr("sha256:")) + "  " + .name' |
+            LC_ALL=C sort > "$RUNNER_TEMP/uploaded"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/uploaded"
+          flags=(--latest)
+          if [[ "$version" == *-* ]]; then flags=(--prerelease --latest=false); fi
+          gh release edit "$TAG" --verify-tag --draft=false --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}"
+
+  npm:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.5.0'
+          no-cache: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@12.2.3 --ignore-scripts
+      - name: Verify the release archives and publish the platform packages before the launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: bin/release-npm --github-actions
