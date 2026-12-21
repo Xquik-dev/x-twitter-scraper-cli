@@ -5,7 +5,10 @@
 package cmd
 
 import (
+	"errors"
+	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/Xquik-dev/x-twitter-scraper-cli/internal/requestflag"
 	"github.com/urfave/cli/v3"
@@ -16,7 +19,6 @@ const (
 	userID        = "User ID, username or profile link"
 	communityID   = "Community ID or link"
 	contributor   = "Community Notes contributor alias or link"
-	league        = "Choose nfl or ncaafb."
 	gameID        = "Game ID from x:sports list-games"
 	pageOf10      = "Maximum page items, up to 10. The default is 10."
 	pageOf20      = "Maximum page items. The default is 20."
@@ -24,6 +26,26 @@ const (
 	pageOfUserIDs = "Maximum page items, up to 5000. The default is 5000."
 	everyMatch    = "Maximum results. Leave it out for every match."
 )
+
+func validateReadQuery(cmd *cli.Command, path string) error {
+	switch path {
+	case "x/communities/popular":
+		if strings.TrimSpace(cmd.String("topic")) == "" && strings.TrimSpace(cmd.String("topic-id")) == "" {
+			return errors.New("set --topic or --topic-id. Run 'x-twitter-scraper x:communities list-topics' for choices")
+		}
+	case "x/users/batch/tweets":
+		both := cmd.IsSet("ids") && cmd.IsSet("usernames")
+		neither := strings.TrimSpace(cmd.String("ids")) == "" && strings.TrimSpace(cmd.String("usernames")) == ""
+		if both || neither {
+			return errors.New("set exactly one of --ids or --usernames")
+		}
+	case "x/tweets/top":
+		if cmd.IsSet("country") && cmd.IsSet("language") {
+			return errors.New("choose either --country or --language")
+		}
+	}
+	return nil
+}
 
 func xReads() []*cli.Command {
 	return []*cli.Command{
@@ -40,7 +62,7 @@ func xReads() []*cli.Command {
 			fieldFlags(),
 		),
 		readCommand("get-news-story-versions", "x/news/{id}/versions", "List each version X wrote of an AI news story, oldest first",
-			pathFlag("id", "News story ID"),
+			pathFlag("id", "News story ID or link"),
 			fieldFlags(),
 		),
 		readCommand("get-trend-locations", "x/trends/locations", "List the places X offers trends for, with their WOEIDs",
@@ -87,7 +109,7 @@ func xCommunityReads() []*cli.Command {
 			fieldFlags(),
 		),
 		readCommand("list-popular", "x/communities/popular", "List the communities X ranks highest under a topic",
-			textFlag("topic", "topic", "Topic or subtopic name, such as technology. Set topic or topic-id."),
+			textFlag("topic", "topic", "Topic or subtopic name, such as technology. Set --topic or --topic-id."),
 			textFlag("topic-id", "topicId", "Topic or subtopic ID from x:communities list-topics"),
 			pageFlags(pageOf20),
 			fieldFlags(),
@@ -176,31 +198,49 @@ func xSpaceReads() []*cli.Command {
 	}
 }
 
+func leagueFlag(leagues []string) []cli.Flag {
+	choices := strings.Join(leagues, " or ")
+	return []cli.Flag{&requestflag.String{
+		Name:      "league",
+		Usage:     "Required. Choose " + choices + ".",
+		Required:  true,
+		PathParam: "league",
+		Validator: func(value string) error {
+			if value != "" && !slices.Contains(leagues, strings.ToLower(value)) {
+				return fmt.Errorf("choose %s for --league", choices)
+			}
+			return nil
+		},
+	}}
+}
+
 func xSportReads() []*cli.Command {
+	leagues := []string{"nfl", "ncaafb"}
+	nfl := []string{"nfl"}
 	return []*cli.Command{
 		readCommand("list-games", "x/sports/{league}/games", "List NFL or college football games with teams and scores",
-			pathFlag("league", league),
+			leagueFlag(leagues),
 			textFlag("from", "from", "Start of the window, as an ISO 8601 date or time, such as 2026-10-01."),
 			textFlag("to", "to", "End of the window, in the same forms as from."),
 			textFlag("team", "team", "Team ID. Each game lists its teamIds."),
 			fieldFlags(),
 		),
-		gameCommand("retrieve-scoreboard", "", "Get a game's teams, score, clock and venue"),
-		gameCommand("retrieve-audience", "/audience", "Get a game's live viewers, fan picks and chat state"),
-		gameCommand("retrieve-box-score", "/box-score", "Get each team's totals and each player's stats for a game"),
-		gameCommand("retrieve-player-props", "/player-props", "Get the player prop lines and odds X shows for an NFL game"),
-		gameCommand("retrieve-plays", "/plays", "List every drive and play of a game"),
-		gameCommand("retrieve-posts", "/posts", "List a game's top or latest posts",
+		gameCommand("retrieve-scoreboard", "", "Get a game's teams, score, clock and venue", leagues),
+		gameCommand("retrieve-audience", "/audience", "Get a game's live viewers, fan picks and chat state", leagues),
+		gameCommand("retrieve-box-score", "/box-score", "Get each team's totals and each player's stats for a game", leagues),
+		gameCommand("retrieve-player-props", "/player-props", "Get the player prop lines and odds X shows for an NFL game", nfl),
+		gameCommand("retrieve-plays", "/plays", "List every drive and play of a game", leagues),
+		gameCommand("retrieve-posts", "/posts", "List a game's top or latest posts", leagues,
 			textFlag("query-type", "queryType", "Choose Top or Latest. The default is Top."),
 			pageFlags(pageOf20),
 		),
-		gameCommand("retrieve-roster", "/roster", "List both teams' players for an NFL game"),
+		gameCommand("retrieve-roster", "/roster", "List both teams' players for an NFL game", nfl),
 	}
 }
 
-func gameCommand(name, suffix, usage string, flags ...[]cli.Flag) *cli.Command {
+func gameCommand(name, suffix, usage string, leagues []string, flags ...[]cli.Flag) *cli.Command {
 	return readCommand(name, "x/sports/{league}/games/{id}"+suffix, usage,
-		pathFlag("league", league),
+		leagueFlag(leagues),
 		pathFlag("id", gameID),
 		slices.Concat(flags...),
 		fieldFlags(),
@@ -209,7 +249,7 @@ func gameCommand(name, suffix, usage string, flags ...[]cli.Flag) *cli.Command {
 
 func xTweetReads() []*cli.Command {
 	return []*cli.Command{
-		readCommand("check-repost", "x/tweets/{id}/retweeters/check", "Check whether an account reposted a tweet",
+		readCommand("check-repost", "x/tweets/{id}/retweeters/check", "Check for a recent repost. Older reposts can be missing when complete is false.",
 			pathFlag("id", tweetID),
 			requiredFlag("user", "user", userID),
 			fieldFlags(),
@@ -243,13 +283,14 @@ func xTweetReads() []*cli.Command {
 		readCommand("list-top", "x/tweets/top", "List the tweets X ranks highest over the last day, week or month",
 			textFlag("metric", "metric", "Choose likes, replies, quotes, bookmarks, shares or views. The default is likes."),
 			textFlag("window", "window", "Choose day, week or month. The default is day."),
-			textFlag("country", "country", "Country code, such as US. Set country or language, not both."),
-			textFlag("language", "language", "Language code, such as en. Set country or language, not both."),
+			textFlag("country", "country", "Country code, such as US. Choose either --country or --language."),
+			textFlag("language", "language", "Language code, such as en. Choose either --country or --language."),
 			pageFlags(pageOf20),
 			[]cli.Flag{&requestflag.Int{
-				Name:       "page-budget-ms",
-				Usage:      "Milliseconds to wait for the page. It returns the tweets found by then.",
-				HeaderPath: "X-Xquik-Page-Budget-Ms",
+				Name:        "page-budget-ms",
+				HideDefault: true,
+				Usage:       "Milliseconds to wait for the page. It returns the tweets found by then.",
+				HeaderPath:  "X-Xquik-Page-Budget-Ms",
 			}},
 			fieldFlags(),
 		),
@@ -278,21 +319,21 @@ func xUserReads() []*cli.Command {
 			userFilterFlags(),
 			fieldFlags(),
 		),
-		readCommand("retrieve-articles", "x/users/{id}/articles", "List a user's X Articles, newest first",
+		readCommand("retrieve-articles", "x/users/{id}/articles", "List posts from a user's Articles tab, newest first",
 			pathFlag("id", userID),
 			pageFlags(pageOf20),
 			postFilterFlags(),
 			fieldFlags(),
 		),
 		readCommand("retrieve-batch-tweets", "x/users/batch/tweets", "Get the newest posts of several users",
-			textFlag("ids", "ids", "User IDs, separated by commas. Set ids or usernames, not both."),
-			textFlag("usernames", "usernames", "Usernames or profile links, separated by commas"),
+			textFlag("ids", "ids", "User IDs, separated by commas. Choose either --ids or --usernames."),
+			textFlag("usernames", "usernames", "Usernames or profile links, separated by commas. Choose either --ids or --usernames."),
 			countFlag("page-size", "pageSize", "Posts per user, from 1 to 300. The default is 20."),
 			fieldFlags(),
 		),
 		readCommand("retrieve-follower-audit", "x/users/{id}/follower-audit", "Score the quality of an account's newest followers",
 			pathFlag("id", userID),
-			limitFlag("Maximum followers to read, at 1 credit each. The default is 200."),
+			limitFlag("Read up to 200 followers by default. Each costs 1 credit. Engagement costs 1 more."),
 			fieldFlags(),
 		),
 		readCommand("retrieve-follower-ids", "x/users/{id}/follower-ids", "List the user IDs of a user's followers, newest first",

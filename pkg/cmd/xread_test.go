@@ -140,7 +140,8 @@ func TestReadCommandsStopBeforeABadRequest(t *testing.T) {
 }
 
 func TestReadCommandsReturnTheAPIError(t *testing.T) {
-	requests, err := runReadResponse(t, http.StatusBadRequest, `{"error":"invalid_tweet_id"}`, "x:tweets", "get-insights", "nope")
+	requests, err := runReadResponse(t, http.StatusBadRequest, `{"error":"invalid_tweet_id"}`,
+		"--format", "jsonl", "--format-error", "json", "x:tweets", "get-insights", "nope")
 	var apiErr *xtwitterscraper.Error
 	require.ErrorAs(t, err, &apiErr)
 	require.Equal(t, http.StatusBadRequest, apiErr.StatusCode)
@@ -159,6 +160,8 @@ func TestReadCommandsRejectInvalidInputs(t *testing.T) {
 		{[]string{"x:lists", "retrieve", "."}, "id"},
 		{[]string{"x:users", "retrieve-highlights", "--id", ".."}, "id"},
 		{[]string{"x:users", "retrieve-batch-tweets"}, "--ids or --usernames"},
+		{[]string{"x:users", "retrieve-batch-tweets", "--ids", ""}, "--ids or --usernames"},
+		{[]string{"x:users", "retrieve-batch-tweets", "--ids", "", "--usernames", "nasa"}, "--ids or --usernames"},
 		{[]string{"x:users", "retrieve-batch-tweets", "--ids", "1", "--usernames", "nasa"}, "--ids or --usernames"},
 		{[]string{"x:tweets", "list-top", "--country", "US", "--language", "en"}, "--country or --language"},
 		{[]string{"x:communities", "list-popular"}, "--topic or --topic-id"},
@@ -209,4 +212,26 @@ func TestReadCommandsResumeFromTheReturnedCursor(t *testing.T) {
 		"/x/users/nasa/highlights?minLikes=0&pageSize=1",
 		"/x/users/nasa/highlights?cursor=A%2B%2F%3D%26%25&minLikes=0&pageSize=1",
 	}, requests)
+}
+
+func TestReadHelpMatchesTheAPI(t *testing.T) {
+	for _, test := range []struct {
+		group, name, want, unwanted string
+	}{
+		{"x:users", "retrieve-follower-ids", "The default is 5000.", "(default: 0)"},
+		{"x:tweets", "list-top", "--page-budget-ms", "(default: 0)"},
+		{"x:communities:media", "list", "--min-likes", "(default: 0)"},
+		{"x:sports", "retrieve-roster", "Choose nfl.", "ncaafb"},
+		{"x:sports", "retrieve-player-props", "Choose nfl.", "ncaafb"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			var help strings.Builder
+			command := newCommand()
+			command.Writer = &help
+			err := command.Run(context.Background(), []string{"x-twitter-scraper", test.group, test.name, "--help"})
+			require.NoError(t, err)
+			require.Contains(t, help.String(), test.want)
+			require.NotContains(t, help.String(), test.unwanted)
+		})
+	}
 }

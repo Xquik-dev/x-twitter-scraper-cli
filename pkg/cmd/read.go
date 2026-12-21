@@ -6,6 +6,7 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/url"
 	"slices"
@@ -32,14 +33,13 @@ func readCommand(name, path, usage string, flags ...[]cli.Flag) *cli.Command {
 }
 
 func runRead(ctx context.Context, cmd *cli.Command, path string) error {
-	client := xtwitterscraper.NewClient(getDefaultRequestOptions(cmd)...)
 	unusedArgs := cmd.Args().Slice()
-	pathFlags := pathFlagNames(cmd)
-	for _, name := range pathFlags {
-		if cmd.IsSet(name) || len(unusedArgs) == 0 {
+	required := requiredReadFlags(cmd)
+	for _, flag := range required {
+		if flag.PathParam == "" || flag.IsSet() || len(unusedArgs) == 0 {
 			continue
 		}
-		if err := cmd.Set(name, unusedArgs[0]); err != nil {
+		if err := cmd.Set(flag.Name, unusedArgs[0]); err != nil {
 			return err
 		}
 		unusedArgs = unusedArgs[1:]
@@ -52,20 +52,33 @@ func runRead(ctx context.Context, cmd *cli.Command, path string) error {
 	if err != nil {
 		return err
 	}
-	for _, name := range pathFlags {
-		value := cmd.String(name)
-		if value == "" {
-			return fmt.Errorf("required flag %q is empty. Run '%s --help' for usage", name, cmd.FullName())
+	if err := validateReadQuery(cmd, path); err != nil {
+		return err
+	}
+	for _, flag := range required {
+		value := cmd.String(flag.Name)
+		if strings.TrimSpace(value) == "" {
+			return fmt.Errorf("required flag %q is empty. Run '%s --help' for usage", flag.Name, cmd.FullName())
 		}
-		path = strings.ReplaceAll(path, "{"+name+"}", url.PathEscape(value))
+		if flag.PathParam == "" {
+			continue
+		}
+		if value == "." || value == ".." {
+			return fmt.Errorf("choose a valid --%s. Run '%s --help' for usage", flag.Name, cmd.FullName())
+		}
+		path = strings.ReplaceAll(path, "{"+flag.PathParam+"}", url.PathEscape(value))
 	}
 
+	client := xtwitterscraper.NewClient(getDefaultRequestOptions(cmd)...)
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
 	if err := client.Get(ctx, path, nil, nil, options...); err != nil {
 		return err
 	}
 
+	if !gjson.ValidBytes(res) {
+		return errors.New("the API returned invalid JSON")
+	}
 	return ShowJSON(gjson.ParseBytes(res), ShowJSONOpts{
 		ExplicitFormat: cmd.Root().IsSet("format"),
 		Format:         cmd.Root().String("format"),
@@ -75,22 +88,22 @@ func runRead(ctx context.Context, cmd *cli.Command, path string) error {
 	})
 }
 
-func pathFlagNames(cmd *cli.Command) []string {
-	var names []string
+func requiredReadFlags(cmd *cli.Command) []*requestflag.String {
+	var flags []*requestflag.String
 	for _, flag := range cmd.Flags {
-		if inRequest, ok := flag.(requestflag.InRequest); ok && inRequest.GetPathParam() != "" {
-			names = append(names, flag.Names()[0])
+		if text, ok := flag.(*requestflag.String); ok && text.Required {
+			flags = append(flags, text)
 		}
 	}
-	return names
+	return flags
 }
 
 func pathFlag(name, usage string) []cli.Flag {
-	return []cli.Flag{&requestflag.String{Name: name, Usage: usage, Required: true, PathParam: name}}
+	return []cli.Flag{&requestflag.String{Name: name, Usage: "Required. " + usage, Required: true, PathParam: name}}
 }
 
 func requiredFlag(name, query, usage string) []cli.Flag {
-	return []cli.Flag{&requestflag.String{Name: name, Usage: usage, Required: true, QueryPath: query}}
+	return []cli.Flag{&requestflag.String{Name: name, Usage: "Required. " + usage, Required: true, QueryPath: query}}
 }
 
 func textFlag(name, query, usage string) []cli.Flag {
@@ -98,7 +111,7 @@ func textFlag(name, query, usage string) []cli.Flag {
 }
 
 func countFlag(name, query, usage string) []cli.Flag {
-	return []cli.Flag{&requestflag.Int{Name: name, Usage: usage, QueryPath: query}}
+	return []cli.Flag{&requestflag.Int{Name: name, Usage: usage, QueryPath: query, HideDefault: true}}
 }
 
 func switchFlag(name, query, usage string) []cli.Flag {
@@ -143,7 +156,14 @@ func postFilterFlags() []cli.Flag {
 		textFlag("media-type", "mediaType", "Choose images, videos, gifs, media, links or none."),
 		textFlag("mentioning", "mentioning", "Only posts that mention this username."),
 		countFlag("min-bookmarks", "minBookmarks", "Minimum bookmarks."),
-		countFlag("min-faves", "minFaves", "Minimum likes."),
+		[]cli.Flag{&requestflag.Int{
+			Name:        "min-likes",
+			HideDefault: true,
+			Aliases:     []string{"min-faves"},
+			QueryPath:   "minLikes",
+			DataAliases: []string{"minFaves"},
+			Usage:       "Minimum likes.",
+		}},
 		countFlag("min-quotes", "minQuotes", "Minimum quotes."),
 		countFlag("min-replies", "minReplies", "Minimum replies."),
 		countFlag("min-retweets", "minRetweets", "Minimum retweets."),
