@@ -1,4 +1,16 @@
 {
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Xquik X (Twitter) Scraper CLI",
+  "description": "X (Twitter) API CLI, X (Twitter) data API client & Twitter scraper by Xquik from $0.00015 per result. Search tweets, export followers, download media & manage webhooks from a terminal. Not affiliated with X Corp.",
+  "branch": "main",
+  "rules": [
+    "Install globally with npm install --global x-twitter-scraper-cli or run once with npx x-twitter-scraper-cli --help.",
+    "Authenticate with X_TWITTER_SCRAPER_API_KEY or --api-key. For prepaid Guest Wallets, set X_TWITTER_SCRAPER_BEARER_TOKEN or pass --bearer-token.",
+    "Read README.md for installation, authentication, search commands, Guest Wallets, and file argument flags.",
+    "Use https://docs.xquik.com/mcp/overview for remote MCP agent access at https://xquik.com/mcp.",
+    "Read https://xquik.com/llms.txt and https://docs.xquik.com/llms.txt for the full Xquik product and documentation index.",
+    "New users can sign up at https://dashboard.xquik.com/en/signup. Accountless reads are documented at https://docs.xquik.com/guides/guest-wallets and https://docs.xquik.com/mpp/quickstart."
+  ],
   "url": "https://context7.com/xquik-dev/x-twitter-scraper-cli",
   "public_key": "pk_oCPeRRqZFJsY4cCUSotDD"
 }
