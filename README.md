@@ -109,6 +109,10 @@ Run a command with `--help` before you add flags.
 | Get a user's posts | `x-twitter-scraper x:users retrieve-tweets --help` |
 | Scrape Twitter followers | `x-twitter-scraper x:users retrieve-followers --help` |
 | Scrape following accounts | `x-twitter-scraper x:users retrieve-following --help` |
+| Check a Twitter shadowban | `x-twitter-scraper x:users check-shadowban --help` |
+| Audit a user's followers | `x-twitter-scraper x:users retrieve-follower-audit --help` |
+| Translate a tweet | `x-twitter-scraper x:tweets translate --help` |
+| Find X Spaces | `x-twitter-scraper x:spaces search --help` |
 | Read a home timeline | `x-twitter-scraper x get-home-timeline --help` |
 | Export a large dataset | `x-twitter-scraper extractions estimate-cost --help` |
 | Monitor an account | `x-twitter-scraper monitors create --help` |
