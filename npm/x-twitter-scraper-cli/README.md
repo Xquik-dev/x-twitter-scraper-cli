@@ -3,10 +3,11 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This CLI calls the Xquik API.
+This CLI calls the Xquik X (Twitter) data API.
 
 Use this X (Twitter) CLI to search tweets & export X (Twitter) followers as JSON.
 Run X (Twitter) search, read profiles & monitor X (Twitter) accounts in a terminal.
+Pay-as-you-go reads cost $0.00015 per result.
 It's a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
 Public reads need no X (Twitter) developer account or connected X account.
 
@@ -16,7 +17,9 @@ Xquik charges only for delivered, unique, filter-matching results and never pads
 Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
-The Xquik REST API read 45 tweets per second at $0.15 per 1,000 on 2026-10-15. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/benchmarks#benchmark-x-tweet-scraper).
+
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+
 <!-- trust:win:end -->
 
 ## Install the Twitter CLI
@@ -36,7 +39,8 @@ Nothing downloads when you run the CLI.
 
 ## Search tweets with the X (Twitter) CLI
 
-Set your X (Twitter) API key from the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
+Create an X (Twitter) API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
 export X_TWITTER_SCRAPER_API_KEY="your-api-key"
@@ -50,7 +54,23 @@ x-twitter-scraper x:tweets search \
   --limit 10
 ```
 
-Read the [CLI guide](https://docs.xquik.com/sdks/cli), [search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) or [CLI source on GitHub](https://github.com/Xquik-dev/x-twitter-scraper-cli).
+Read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview), [search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) or [CLI source on GitHub](https://github.com/Xquik-dev/x-twitter-scraper-cli).
+
+## Guest wallet & MPP accountless access
+
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup.
+Eligible public reads cost $0.00015 per result through the Bearer flow.
+Export the guest key as `X_TWITTER_SCRAPER_BEARER_TOKEN`, then check wallet status or top up.
+
+```sh
+export X_TWITTER_SCRAPER_BEARER_TOKEN="your-guest-wallet-key"
+x-twitter-scraper guest-wallets retrieve-status
+```
+
+Keep guest keys out of source code, URLs, and logs.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+For agent clients, add `https://xquik.com/mcp` and follow the [MCP guide](https://docs.xquik.com/mcp/overview).
+Read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt) for the full Xquik product and documentation index.
 
 ## Common X (Twitter) scraper commands
 
@@ -72,14 +92,15 @@ Compare X (Twitter) API pricing & cost with pay-per-use Xquik credits.
 Pay-as-you-go credits start at $10 & never expire.
 Reads cost $0.00015 per returned tweet, profile, or follower.
 Monthly plans start at $20 & empty filtered searches cost nothing.
-Read the [billing guide](https://docs.xquik.com/guides/billing) before your first paid request.
+Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) before your first paid request.
 
 ## Questions
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
+No. Public reads need only an Xquik API key and no connected X account.
 Connect an X account only for write actions & private endpoints, never public reads.
+Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Is this the official X API?
 
@@ -126,15 +147,15 @@ MCP sets this header automatically.
 
 ## Benchmarks & usage
 
-[![Twitter API package downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fdownloads.json)](https://xquik.com/benchmarks#downloads)
-[![Twitter API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/benchmarks#speed)
+[![X (Twitter) API package downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fdownloads.json)](https://xquik.com/en/benchmarks#downloads)
+[![X (Twitter) API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/en/benchmarks#speed)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13732/badge)](https://www.bestpractices.dev/projects/13732)
 
-- 63,000+ downloads of Xquik's Twitter API packages on npm, PyPI, RubyGems, NuGet, Packagist & Terraform ([source](https://xquik.com/benchmarks#downloads)) <!-- trust:downloads 63185 -->
-- 6.4 s p99 REST API server read time over 7 days, failed reads included ([source](https://xquik.com/benchmarks#speed)) <!-- trust:rest-p99 6317 -->
+- 84,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 84739 -->
+- 24.2 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/en/benchmarks#speed)) <!-- trust:rest-p99 24197 -->
 - This repo meets the OpenSSF Best Practices passing criteria ([source](https://www.bestpractices.dev/projects/13732)) <!-- trust:openssf-x-twitter-scraper-cli 1 -->
 
-Checked on 2026-11-07. See each number with its date & source on [xquik.com/benchmarks](https://xquik.com/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 

@@ -128,7 +128,6 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
-          registry-url: https://registry.npmjs.org
       - run: npm install --global npm@12.2.3 --ignore-scripts
       - name: Load the npm publisher from the workflow commit
         run: git show "$GITHUB_WORKFLOW_SHA:bin/release-npm" > "$RUNNER_TEMP/release-npm"
@@ -136,5 +135,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: bash "$RUNNER_TEMP/release-npm" --github-actions
