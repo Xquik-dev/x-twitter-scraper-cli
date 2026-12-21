@@ -5,7 +5,7 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This CLI calls the Xquik X (Twitter) data API.
 
-Use this X (Twitter) CLI to search tweets, export Twitter followers, and download Twitter video as JSON.
+Use this X (Twitter) CLI to search tweets, export X (Twitter) followers, and download Twitter video as JSON.
 Run X (Twitter) search, read profiles, and monitor X (Twitter) accounts in a terminal.
 Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit).
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
@@ -144,7 +144,8 @@ Xquik offers no free tier on xquik.com or marketplaces, including Apify and Rapi
 | Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (saves 20% versus PAYG) | Unused credits carry over |
 
 Public tweet, profile, follower, and reply reads cost 1 credit per delivered result (USD 0.00015 PAYG).
-Trend reads cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
+Live trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
+Trend history (`x get-trends-history`) costs 1 credit per returned list, and trend locations (`x get-trend-locations`) cost 1 credit per returned location.
 AI post analysis costs 2 credits, and X Articles cost 5 credits.
 Direct messages and standard write actions cost 10 credits per completed write (plus 10 credits for a fresh X sign-in).
 Tweets and replies cost 30 credits text-only (plus 2 credits per started media MB).

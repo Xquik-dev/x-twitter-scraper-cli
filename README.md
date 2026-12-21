@@ -209,7 +209,7 @@ Run a command with `--help` before you add flags.
 | Read Twitter trends | `x-twitter-scraper x get-trends --help` |
 | Read an X Article | `x-twitter-scraper x get-article --help` |
 | Translate a tweet | `x-twitter-scraper x:tweets translate --help` |
-| Search Twitter Spaces | `x-twitter-scraper x:spaces search --help` |
+| Find X Spaces and search Twitter Spaces | `x-twitter-scraper x:spaces search --help` |
 | Export a tweet archive or dataset | `x-twitter-scraper extractions estimate-cost --help` |
 | Monitor an account | `x-twitter-scraper monitors create --help` |
 | Monitor a keyword | `x-twitter-scraper monitors:keywords create --help` |
