@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Xquik contributors
 SPDX-License-Identifier: Apache-2.0 OR BSD-3-Clause
 -->
 
-# Third-Party Notices
+# Third-party notices
 
 Release binaries include Go `encoding/json` code through the Xquik Go SDK.
 
