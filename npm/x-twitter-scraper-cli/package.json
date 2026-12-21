@@ -1,7 +1,7 @@
 {
   "name": "x-twitter-scraper-cli",
   "version": "0.0.0",
-  "description": "X (Twitter) API CLI & X (Twitter) scraper by Xquik. Search tweets, export followers & monitor accounts from a terminal. Not affiliated with X Corp.",
+  "description": "X (Twitter) API CLI, X (Twitter) data API & Twitter scraper by Xquik from $0.00015 per result. Search tweets, export followers & monitor accounts from a terminal. Not affiliated with X Corp.",
   "keywords": [
     "xquik",
     "twitter-cli",
@@ -30,7 +30,11 @@
     "x-data-api",
     "tweet-archive",
     "social-listening",
-    "terminal"
+    "terminal",
+    "pay-per-use",
+    "guest-wallets",
+    "mpp",
+    "mcp"
   ],
   "homepage": "https://docs.xquik.com/sdks/cli",
   "bugs": {

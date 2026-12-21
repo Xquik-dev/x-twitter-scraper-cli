@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: If you use Xquik Twitter CLI & X CLI, cite it using this metadata.
-title: Xquik Twitter CLI & X CLI
+message: If you use Xquik X (Twitter) CLI, cite it using this metadata.
+title: Xquik X (Twitter) API CLI & Twitter Scraper
 type: software
 abstract: >-
-  Twitter CLI & X CLI for Xquik. Scrape tweets, export followers, download
-  media & manage monitors & webhooks from a terminal.
+  X (Twitter) API CLI, X (Twitter) data API client & Twitter scraper for Xquik.
+  Scrape tweets, export followers, download media & manage monitors & webhooks
+  from a terminal.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -13,9 +14,12 @@ repository-code: https://github.com/Xquik-dev/x-twitter-scraper-cli
 license: Apache-2.0
 keywords:
   - Xquik
+  - X API
+  - X (Twitter) data API
   - Twitter CLI
   - X CLI
   - Twitter scraper
   - scrape tweets
   - follower export
+  - Twitter automation
   - webhooks

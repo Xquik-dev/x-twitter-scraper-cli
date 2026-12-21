@@ -2,10 +2,12 @@
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This CLI calls the Xquik API.
+This CLI calls the Xquik X (Twitter) data API.
 
 Use this Twitter CLI by Xquik to search tweets & export followers as JSON.
-It runs in a terminal or a script. Public reads need no X (Twitter) developer account.
+It runs in a terminal or a script.
+Pay-as-you-go reads cost $0.00015 per result.
+Public reads need no X (Twitter) developer account or connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -34,9 +36,10 @@ npx x-twitter-scraper-cli --help
 
 npm installs only the build for your platform. Nothing downloads when the CLI runs.
 
-## Scrape tweets from the X CLI
+## Scrape tweets from the X (Twitter) CLI
 
-Create an API key in the [Xquik dashboard](https://dashboard.xquik.com) and export it.
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
+Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys) and export it.
 
 ```sh
 export X_TWITTER_SCRAPER_API_KEY="your-api-key"
@@ -50,7 +53,22 @@ x-twitter-scraper x:tweets search \
   --limit 10
 ```
 
-Next, read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview) or [search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
+Next, read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview) or [search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
+
+## Guest wallet & MPP accountless access
+
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup.
+Eligible public reads cost $0.00015 per result through the Bearer flow.
+Export the guest key as `X_TWITTER_SCRAPER_BEARER_TOKEN`, then check wallet status or top up.
+
+```sh
+export X_TWITTER_SCRAPER_BEARER_TOKEN="your-guest-wallet-key"
+x-twitter-scraper guest-wallets retrieve-status
+```
+
+Keep guest keys out of source code, URLs, and logs.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+For agent clients, add `https://xquik.com/mcp` and follow the [MCP guide](https://docs.xquik.com/mcp/overview).
 
 <!-- trust:start -->
 
@@ -185,12 +203,32 @@ Maintainers publish releases from `main` with `bin/release-local`.
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
+No. Public reads need only an Xquik API key and no connected X account.
 Private reads & account actions need a connected X (Twitter) account.
+Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Is this the official X API?
 
 No. Xquik runs its own REST API. This CLI calls that API, not the official X API.
+
+### How does X (Twitter) API pricing work?
+
+Xquik charges only for delivered, unique, filter-matching results.
+Monthly plans start from $20, with up to 20% volume discounts.
+Pay-as-you-go top-ups start from a $10 minimum.
+Most reads cost 1 credit, or $0.00015 on top-ups.
+Articles cost 5 credits, and analyzed posts cost 2 credits.
+Active monitors cost 30 credits per active monitor-hour.
+X sign-in costs 10 credits.
+Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing).
+
+### What are the X (Twitter) API rate limits?
+
+Xquik enforces 3 standard X (Twitter) API rate limit windows per user.
+Reads allow 500 requests per second.
+Xquik changes allow 6,000 requests per 60 seconds.
+Connected X (Twitter) actions allow 120 requests per 60 seconds.
+Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-limits) for 429 recovery.
 
 ## More Xquik tools
 
@@ -204,6 +242,7 @@ No. Xquik runs its own REST API. This CLI calls that API, not the official X API
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com).
 - [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview) and its [source](https://github.com/Xquik-dev/xquik-docs).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Create a support ticket
 
