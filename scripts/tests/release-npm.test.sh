@@ -326,7 +326,7 @@ test_actions_publish_the_missing_platforms_before_the_launcher_with_provenance()
   assert_equal 9 "$(grep -c '^publish --provenance --access public --ignore-scripts --tag latest ' "$sandbox_logs/publish-arguments")" "the npm publishes"
 }
 
-test_actions_send_the_fallback_token_only_to_npm_and_keep_prereleases_off_latest() {
+test_actions_ignore_a_static_token_and_keep_prereleases_off_latest() {
   prepare_npm 1.3.0-beta.1
   actions_env v1.3.0-beta.1
   run_env+=("NODE_AUTH_TOKEN=$test_token")
@@ -334,7 +334,7 @@ test_actions_send_the_fallback_token_only_to_npm_and_keep_prereleases_off_latest
   run_in_repo bin/release-npm --github-actions
 
   assert_equal 0 "$run_status" "the exit code"
-  assert_ends_with "$(log_of published)" "x-twitter-scraper-cli with the fallback token" "the published packages"
+  assert_ends_with "$(log_of published)" "x-twitter-scraper-cli with OIDC" "the published packages"
   assert_contains "$(log_of publish-arguments)" "--tag next" "the publish arguments"
   assert_not_contains "$(log_of publish-arguments)$run_stdout$run_stderr" "$test_token" "the arguments and output"
 }

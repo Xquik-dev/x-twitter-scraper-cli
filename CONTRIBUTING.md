@@ -10,4 +10,4 @@ Both the GitHub release and npm jobs require approval in the `github-release` en
 
 Configure npm Trusted Publishing for the launcher and each platform package.
 Use `Xquik-dev/x-twitter-scraper-cli`, workflow `release.yml` and environment `github-release`.
-The repository secret `NPM_TOKEN` provides an optional fallback.
+The workflow publishes with npm OIDC and needs no npm token secret.

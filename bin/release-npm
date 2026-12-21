@@ -66,7 +66,6 @@ if [[ "$mode" == github-actions ]]; then
   [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_REPOSITORY:-}" == "$repository" ]] ||
     refuse "Use --github-actions in the release workflow for $repository."
   command -v npm >/dev/null 2>&1 || refuse "Install npm before publishing from GitHub Actions."
-  token="${NODE_AUTH_TOKEN:-}"
   unset NODE_AUTH_TOKEN
 elif [[ "$mode" != dry-run ]]; then
   step "Checking the Keychain item of the npm token"
@@ -291,7 +290,7 @@ publish_package() (
   local tarball="$tarballs/$1-$version.tgz"
   cd -- "$packages/$1" || return 1
   if [[ "$mode" == github-actions ]]; then
-    NODE_AUTH_TOKEN="$token" npm publish --provenance --access public --ignore-scripts \
+    npm publish --provenance --access public --ignore-scripts \
       --tag "$dist_tag" --registry "$registry" "$tarball"
   else
     NPM_CONFIG_TOKEN="$token" bun publish "$tarball" \
