@@ -5,7 +5,7 @@
   "branch": "main",
   "rules": [
     "Install globally with npm install --global x-twitter-scraper-cli or run once with npx x-twitter-scraper-cli --help.",
-    "Authenticate with X_TWITTER_SCRAPER_API_KEY or --api-key. For prepaid Guest Wallets, set X_TWITTER_SCRAPER_BEARER_TOKEN or pass --bearer-token.",
+    "Authenticate with X_TWITTER_SCRAPER_API_KEY or --api-key (including prepaid Guest Wallet keys). For OAuth 2.1 access tokens, set X_TWITTER_SCRAPER_BEARER_TOKEN or pass --bearer-token.",
     "Read README.md for installation, authentication, search commands, Guest Wallets, and file argument flags.",
     "Use https://docs.xquik.com/mcp/overview for remote MCP agent access at https://xquik.com/mcp.",
     "Read https://xquik.com/llms.txt and https://docs.xquik.com/llms.txt for the full Xquik product and documentation index.",
