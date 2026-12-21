@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'Xquik-dev/x-twitter-scraper-cli' && github.event.deleted != true
+    if: github.repository == 'Xquik-dev/x-twitter-scraper-cli' && github.ref_type == 'tag' && github.event.deleted != true
+    environment: github-release
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -32,7 +33,7 @@ jobs:
         shell: bash
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]
-          [[ "$GITHUB_REF" == "refs/tags/$TAG" || "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$GITHUB_REF" == "refs/tags/$TAG" ]]
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,9 +48,7 @@ jobs:
         shell: bash
         run: |
           git merge-base --is-ancestor HEAD origin/main
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            [[ "$(git rev-parse HEAD)" == "$(git rev-parse "$GITHUB_SHA^{commit}")" ]]
-          fi
+          [[ "$(git rev-parse HEAD)" == "$(git rev-parse "$GITHUB_SHA^{commit}")" ]]
           version=$(jq -er '."."' .release-please-manifest.json)
           [[ "$TAG" == "v$version" ]]
           grep -Fq "const Version = \"$version\"" pkg/cmd/version.go
@@ -109,6 +108,7 @@ jobs:
 
   npm:
     needs: release
+    environment: github-release
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
