@@ -291,7 +291,7 @@ security find-generic-password -s test-npm-service -a test-npm-account -w" "$(lo
 
 actions_env() {
   sandbox_git checkout --quiet --detach "$1"
-  run_env+=("GITHUB_ACTIONS=true" "GITHUB_REPOSITORY=Xquik-dev/x-twitter-scraper-cli" "RELEASE_TAG=$1")
+  run_env+=("GITHUB_ACTIONS=true" "GITHUB_WORKSPACE=$sandbox_repo" "GITHUB_REPOSITORY=Xquik-dev/x-twitter-scraper-cli" "RELEASE_TAG=$1")
   fake npm <<'EOF'
 #!/bin/sh
 set -eu
@@ -312,7 +312,8 @@ test_actions_publish_the_missing_platforms_before_the_launcher_with_provenance()
   actions_env v1.2.3
   run_env+=("FAKE_NPM_HAS=x-twitter-scraper-cli-linux-x64")
 
-  run_in_repo bin/release-npm --github-actions
+  sandbox_git show "origin/main:bin/release-npm" >"$sandbox/tmp/release-npm"
+  run_in_repo bash "$sandbox/tmp/release-npm" --github-actions
 
   assert_equal 0 "$run_status" "the exit code"
   assert_not_contains "$(log_of order)" "security " "the steps"

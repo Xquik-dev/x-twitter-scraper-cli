@@ -81,7 +81,7 @@ jobs:
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: v2.20.6
-          args: release --clean
+          args: release --clean --draft
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GORELEASER_CURRENT_TAG: ${{ env.TAG }}
@@ -130,9 +130,11 @@ jobs:
           package-manager-cache: false
           registry-url: https://registry.npmjs.org
       - run: npm install --global npm@12.2.3 --ignore-scripts
+      - name: Load the npm publisher from the workflow commit
+        run: git show "$GITHUB_WORKFLOW_SHA:bin/release-npm" > "$RUNNER_TEMP/release-npm"
       - name: Verify the release archives and publish the platform packages before the launcher
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: bin/release-npm --github-actions
+        run: bash "$RUNNER_TEMP/release-npm" --github-actions

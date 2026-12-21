@@ -7,8 +7,6 @@
 set -euo pipefail
 set +o xtrace
 
-cd -- "$(dirname -- "$0")/.."
-
 readonly repository="Xquik-dev/x-twitter-scraper-cli"
 readonly registry="https://registry.npmjs.org"
 readonly main_package="x-twitter-scraper-cli"
@@ -53,6 +51,12 @@ refuse() {
   echo "$1" >&2
   exit 1
 }
+
+if [[ "$mode" == github-actions ]]; then
+  cd -- "${GITHUB_WORKSPACE:?Run the publisher in the release workflow.}"
+else
+  cd -- "$(dirname -- "$0")/.."
+fi
 
 step "Checking required tools"
 for tool in bun curl gh git jq shasum tar unzip; do
