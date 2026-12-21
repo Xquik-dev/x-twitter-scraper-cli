@@ -1,11 +1,14 @@
-# Twitter CLI & X CLI by Xquik
+# X (Twitter) Scraper CLI by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This CLI calls the Xquik API.
 
-Use this Twitter CLI by Xquik to search tweets & export followers as JSON.
-It runs on the [Xquik REST API](https://docs.xquik.com/api-reference/overview). Public reads need no X developer account.
+Use this X (Twitter) CLI to search tweets & export X (Twitter) followers as JSON.
+Run X (Twitter) search, read profiles & monitor X (Twitter) accounts in a terminal.
+It's a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
+Public reads need no X (Twitter) developer account or connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -16,7 +19,7 @@ Xquik is independent and not affiliated with X Corp.
 The Xquik REST API read 45 tweets per second at $0.15 per 1,000 on 2026-10-15. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/benchmarks#benchmark-x-tweet-scraper).
 <!-- trust:win:end -->
 
-## Install
+## Install the Twitter CLI
 
 ```sh
 npm install --global x-twitter-scraper-cli
@@ -31,9 +34,9 @@ npx x-twitter-scraper-cli --help
 npm installs the build for your platform from a matching `x-twitter-scraper-cli-<os>-<cpu>` package.
 Nothing downloads when you run the CLI.
 
-## Use it
+## Search tweets with the X (Twitter) CLI
 
-Set your API key from the [Xquik dashboard](https://dashboard.xquik.com).
+Set your X (Twitter) API key from the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
 
 ```sh
 export X_TWITTER_SCRAPER_API_KEY="your-api-key"
@@ -47,7 +50,41 @@ x-twitter-scraper x:tweets search \
   --limit 10
 ```
 
-Next, read the [CLI guide](https://docs.xquik.com/sdks/cli) or the [CLI source on GitHub](https://github.com/Xquik-dev/x-twitter-scraper-cli) for every command.
+Read the [CLI guide](https://docs.xquik.com/sdks/cli), [search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) or [CLI source on GitHub](https://github.com/Xquik-dev/x-twitter-scraper-cli).
+
+## Common X (Twitter) scraper commands
+
+Run any command with `--help` to inspect flags.
+
+| Task | Start command |
+| --- | --- |
+| Search tweets with X (Twitter) advanced search | `x-twitter-scraper x:tweets search --help` |
+| Read an X (Twitter) timeline | `x-twitter-scraper x:users retrieve-tweets --help` |
+| Scrape X (Twitter) followers | `x-twitter-scraper x:users retrieve-followers --help` |
+| Scrape X (Twitter) following | `x-twitter-scraper x:users retrieve-following --help` |
+| Export a tweet archive or dataset | `x-twitter-scraper extractions estimate-cost --help` |
+| Monitor an X (Twitter) account | `x-twitter-scraper monitors create --help` |
+| Post a tweet or reply | `x-twitter-scraper x:tweets create --help` |
+
+## X (Twitter) API pricing
+
+Compare X (Twitter) API pricing & cost with pay-per-use Xquik credits.
+Pay-as-you-go credits start at $10 & never expire.
+Reads cost $0.00015 per returned tweet, profile, or follower.
+Monthly plans start at $20 & empty filtered searches cost nothing.
+Read the [billing guide](https://docs.xquik.com/guides/billing) before your first paid request.
+
+## Questions
+
+### Do I need an X (Twitter) developer account?
+
+No. Public reads need only an Xquik API key.
+Connect an X account only for write actions & private endpoints, never public reads.
+
+### Is this the official X API?
+
+No. Xquik runs an independent X (Twitter) API alternative.
+This CLI calls Xquik's REST API, not the official X API.
 
 ## Create a support ticket
 
