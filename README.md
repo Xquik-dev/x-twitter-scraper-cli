@@ -123,7 +123,8 @@ claude mcp login xquik
 ```
 
 Claude and ChatGPT connectors also accept `https://xquik.com/mcp?app=claude` and `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
-Cursor, Windsurf, and Codex connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
+Cursor and Windsurf connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
+Codex connects to `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
 For public documentation search in an agent, add `https://docs.xquik.com/mcp` per the [Docs MCP guide](https://docs.xquik.com/mcp/docs-mcp), or read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ## Migrating from TwitterAPI.io
@@ -196,7 +197,8 @@ Run a command with `--help` before you add flags.
 | Task | Start command |
 | --- | --- |
 | Search tweets with Twitter advanced search | `x-twitter-scraper x:tweets search --help` |
-| Get a tweet or thread | `x-twitter-scraper x:tweets retrieve --help` |
+| Get a single tweet | `x-twitter-scraper x:tweets retrieve --help` |
+| Get a tweet thread | `x-twitter-scraper x:tweets get-thread --help` |
 | Get tweet replies | `x-twitter-scraper x:tweets get-replies --help` |
 | Get a user's tweets | `x-twitter-scraper x:users retrieve-tweets --help` |
 | Scrape Twitter followers | `x-twitter-scraper x:users retrieve-followers --help` |
@@ -209,7 +211,8 @@ Run a command with `--help` before you add flags.
 | Translate a tweet | `x-twitter-scraper x:tweets translate --help` |
 | Search Twitter Spaces | `x-twitter-scraper x:spaces search --help` |
 | Export a tweet archive or dataset | `x-twitter-scraper extractions estimate-cost --help` |
-| Monitor an account or keyword | `x-twitter-scraper monitors create --help` |
+| Monitor an account | `x-twitter-scraper monitors create --help` |
+| Monitor a keyword | `x-twitter-scraper monitors:keywords create --help` |
 | Manage X (Twitter) webhooks | `x-twitter-scraper webhooks create --help` |
 | Post a tweet or reply (connected X account) | `x-twitter-scraper x:tweets create --help` |
 | Send a direct message (connected X account) | `x-twitter-scraper x:dm send --help` |
@@ -308,7 +311,8 @@ Each operation uses the credit rates below.
 
 | Operation | Credits | PAYG rate |
 | --- | --- | --- |
-| Tweet, profile, follower, reply, and trend reads | 1 credit per delivered result | USD 0.00015 |
+| Tweet, profile, follower, and reply reads | 1 credit per delivered result | USD 0.00015 |
+| Trend reads (`/x/trends`, `/trends`) | 1 credit per request, however many trends it returns | USD 0.00015 per request |
 | AI post analysis | 2 credits per analyzed post | USD 0.00030 |
 | X Article read | 5 credits per article | USD 0.00075 |
 | Direct messages and standard write actions (likes, reposts, bookmarks, follows, deletes) | 10 credits per completed write (plus 10 credits for a fresh X sign-in) | USD 0.0015 |

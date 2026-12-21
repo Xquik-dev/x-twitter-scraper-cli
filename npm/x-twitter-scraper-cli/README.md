@@ -5,9 +5,9 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This CLI calls the Xquik X (Twitter) data API.
 
-Use this Twitter CLI to search tweets, export Twitter followers, and download Twitter video as JSON.
-Run Twitter search, read profiles, and monitor X (Twitter) accounts in a terminal.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (1 credit).
+Use this X (Twitter) CLI to search tweets, export Twitter followers, and download Twitter video as JSON.
+Run X (Twitter) search, read profiles, and monitor X (Twitter) accounts in a terminal.
+Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit).
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
 Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
 Connected X accounts serve only posting and write actions.
@@ -53,7 +53,7 @@ Verify your key and credit balance for 0 credits.
 x-twitter-scraper credits retrieve-balance
 ```
 
-This command returns 10 recent X (Twitter) posts from 1 account as JSON.
+This command runs an X search and returns 10 recent X (Twitter) posts from 1 account as JSON.
 
 ```sh
 x-twitter-scraper x:tweets search \
@@ -62,7 +62,8 @@ x-twitter-scraper x:tweets search \
   --format json
 ```
 
-Read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview), [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search), or [CLI source on GitHub](https://github.com/Xquik-dev/x-twitter-scraper-cli).
+Read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview), or [CLI source on GitHub](https://github.com/Xquik-dev/x-twitter-scraper-cli).
+See [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) for X advanced search queries and Twitter search filters.
 
 ## Guest wallets, direct MPP & remote MCP
 
@@ -117,14 +118,15 @@ Run any command with `--help` to inspect flags.
 
 | Task | Start command |
 | --- | --- |
-| Search tweets with Twitter advanced search | `x-twitter-scraper x:tweets search --help` |
-| Read a user's timeline | `x-twitter-scraper x:users retrieve-tweets --help` |
-| Scrape Twitter followers | `x-twitter-scraper x:users retrieve-followers --help` |
-| Export following accounts | `x-twitter-scraper x:users retrieve-following --help` |
+| Search tweets with X (Twitter) advanced search | `x-twitter-scraper x:tweets search --help` |
+| Read a user's X (Twitter) timeline | `x-twitter-scraper x:users retrieve-tweets --help` |
+| Scrape X (Twitter) followers | `x-twitter-scraper x:users retrieve-followers --help` |
+| Scrape X (Twitter) following accounts | `x-twitter-scraper x:users retrieve-following --help` |
 | Check a Twitter shadowban | `x-twitter-scraper x:users check-shadowban --help` |
 | Download Twitter video or media | `x-twitter-scraper x:media download --help` |
 | Export a tweet archive or dataset | `x-twitter-scraper extractions estimate-cost --help` |
-| Monitor an account or keyword | `x-twitter-scraper monitors create --help` |
+| Monitor an X (Twitter) account | `x-twitter-scraper monitors create --help` |
+| Monitor an X (Twitter) keyword | `x-twitter-scraper monitors:keywords create --help` |
 | Post a tweet or reply (connected X account) | `x-twitter-scraper x:tweets create --help` |
 | Send a direct message (connected X account) | `x-twitter-scraper x:dm send --help` |
 
@@ -141,7 +143,8 @@ Xquik offers no free tier on xquik.com or marketplaces, including Apify and Rapi
 | Pro | USD 99 per month | 770,000 credits (770k) | USD 0.129 (saves 14% versus PAYG) | Unused credits carry over |
 | Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (saves 20% versus PAYG) | Unused credits carry over |
 
-Public reads (tweets, profiles, followers, replies, and trends) cost 1 credit (USD 0.00015 PAYG).
+Public tweet, profile, follower, and reply reads cost 1 credit per delivered result (USD 0.00015 PAYG).
+Trend reads cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
 AI post analysis costs 2 credits, and X Articles cost 5 credits.
 Direct messages and standard write actions cost 10 credits per completed write (plus 10 credits for a fresh X sign-in).
 Tweets and replies cost 30 credits text-only (plus 2 credits per started media MB).
