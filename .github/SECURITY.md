@@ -1,19 +1,20 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
 Security fixes target the latest published release.
 
-## Report A Vulnerability
+## Report a vulnerability
 
-Use [GitHub private vulnerability reporting][report].
+Use [GitHub private vulnerability reporting](https://github.com/Xquik-dev/x-twitter-scraper-cli/security/advisories/new).
 You may also email [support@xquik.com](mailto:support@xquik.com).
+Read the [vulnerability disclosure policy](https://xquik.com/en/vulnerability-disclosure) for scope and test rules.
 
 Do not open a public issue.
 Do not include secrets in screenshots, logs, or examples.
 
-We aim to acknowledge reports within 3 business days.
-We coordinate disclosure after confirming the issue.
+Maintainers acknowledge reports within 3 business days.
+Maintainers coordinate disclosure after confirming the issue.
 
 ## Scope
 
@@ -25,12 +26,10 @@ These areas are security-sensitive.
 - Dependencies and generated code
 - Release binaries and checksums
 
-## Safe Harbor
+## Safe harbor
 
 Act in good faith and avoid privacy violations.
 Do not disrupt services or access unrelated data.
 We will not pursue good-faith research following this policy.
-
-[report]: https://github.com/Xquik-dev/x-twitter-scraper-cli/security/advisories/new
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
