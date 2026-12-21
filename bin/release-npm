@@ -10,7 +10,6 @@ set +o xtrace
 readonly repository="Xquik-dev/x-twitter-scraper-cli"
 readonly registry="https://registry.npmjs.org"
 readonly main_package="x-twitter-scraper-cli"
-readonly template="npm/$main_package"
 readonly version_pattern='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$'
 readonly targets=(
   "darwin x64 macos_amd64.zip"
@@ -134,12 +133,19 @@ lookup="$(gh api "repos/$repository/releases/tags/$tag" 2>&1)" ||
 step "Checking that the npm files match tag $tag"
 git fetch --quiet origin tag "$tag" ||
   refuse "git could not fetch tag $tag from origin. Check the network, then rerun."
+template="npm/$main_package"
 if git cat-file -e "$tag:$template/package.json" 2>/dev/null; then
   git diff --quiet "$tag" HEAD -- npm LICENSE ||
     refuse "npm/ or LICENSE changed after $tag. Release a new version, then publish it."
+elif [[ "$mode" == github-actions ]]; then
+  echo "$tag predates the npm packages, so they use the launcher from the workflow commit."
+  git archive "${GITHUB_WORKFLOW_SHA:?The release workflow commit is missing.}" -- "$template" |
+    tar -xf - -C "$workspace"
+  template="$workspace/$template"
 else
   echo "$tag predates the npm packages, so they use the launcher on this commit."
 fi
+readonly template
 
 assets="$workspace/assets"
 checksums="x-twitter-scraper_${version}_checksums.txt"

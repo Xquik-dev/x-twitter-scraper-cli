@@ -55,7 +55,6 @@ build_release() {
 
 prepare_npm() {
   local version="${1:-1.2.3}" tag_before_npm="${2:-}"
-  copy_file bin/release-npm
   copy_file LICENSE
   write_file .release-please-manifest.json <<EOF
 {".": "$version"}
@@ -64,6 +63,7 @@ EOF
     commit_repo
     sandbox_git tag --annotate "v$version" --message "Release v$version"
   fi
+  copy_file bin/release-npm
   copy_file npm/x-twitter-scraper-cli/package.json
   copy_file npm/x-twitter-scraper-cli/README.md
   copy_file npm/x-twitter-scraper-cli/bin/x-twitter-scraper.js
@@ -308,14 +308,17 @@ EOF
 }
 
 test_actions_publish_the_missing_platforms_before_the_launcher_with_provenance() {
-  prepare_npm
+  local workflow_sha
+  prepare_npm 1.2.3 tag-before-npm
   actions_env v1.2.3
-  run_env+=("FAKE_NPM_HAS=x-twitter-scraper-cli-linux-x64")
+  workflow_sha="$(sandbox_git rev-parse origin/main)"
+  run_env+=("GITHUB_WORKFLOW_SHA=$workflow_sha" "FAKE_NPM_HAS=x-twitter-scraper-cli-linux-x64")
 
-  sandbox_git show "origin/main:bin/release-npm" >"$sandbox/tmp/release-npm"
+  sandbox_git show "$workflow_sha:bin/release-npm" >"$sandbox/tmp/release-npm"
   run_in_repo bash "$sandbox/tmp/release-npm" --github-actions
 
   assert_equal 0 "$run_status" "the exit code"
+  assert_contains "$run_stdout" "v1.2.3 predates the npm packages, so they use the launcher from the workflow commit." "stdout"
   assert_not_contains "$(log_of order)" "security " "the steps"
   assert_not_contains "$(log_of published)" "x-twitter-scraper-cli-linux-x64" "the published packages"
   assert_contains "$(log_of published)" "x-twitter-scraper-cli-win32-arm64 with OIDC" "the published packages"
