@@ -63,7 +63,7 @@ The repository must not claim Gold while any mandatory criterion remains unmet.
 
 `bin/check-local` runs licensing, tests, coverage, security, reproducibility, fuzzing & CodeQL checks.
 Run it before each merge. `bin/release-local` runs it again before each release.
-The repository runs no GitHub Actions workflows or Dependabot updates.
+GitHub Actions runs only the tag-triggered release workflow in `.github/workflows/release.yml`. Dependabot updates stay off.
 Reassess this file before every major release.
 Update bestpractices.dev only with public, verifiable evidence.
 
