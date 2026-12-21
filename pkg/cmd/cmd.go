@@ -231,12 +231,12 @@ func newCommand() *cli.Command {
 				Name:     "x",
 				Category: "API RESOURCE",
 				Suggest:  true,
-				Commands: []*cli.Command{
+				Commands: slices.Concat([]*cli.Command{
 					&xGetArticle,
 					&xGetHomeTimeline,
 					&xGetNotifications,
 					&xGetTrends,
-				},
+				}, xReads()),
 			},
 			{
 				Name:     "x:write-actions",
@@ -250,7 +250,7 @@ func newCommand() *cli.Command {
 				Name:     "x:tweets",
 				Category: "API RESOURCE",
 				Suggest:  true,
-				Commands: []*cli.Command{
+				Commands: slices.Concat([]*cli.Command{
 					&xTweetsCreate,
 					&xTweetsRetrieve,
 					&xTweetsList,
@@ -261,7 +261,7 @@ func newCommand() *cli.Command {
 					&xTweetsGetRetweeters,
 					&xTweetsGetThread,
 					&xTweetsSearch,
-				},
+				}, xTweetReads()),
 			},
 			{
 				Name:     "x:tweets:like",
@@ -285,7 +285,7 @@ func newCommand() *cli.Command {
 				Name:     "x:users",
 				Category: "API RESOURCE",
 				Suggest:  true,
-				Commands: []*cli.Command{
+				Commands: slices.Concat([]*cli.Command{
 					&xUsersRetrieve,
 					&xUsersRemoveFollower,
 					&xUsersRetrieveBatch,
@@ -299,7 +299,7 @@ func newCommand() *cli.Command {
 					&xUsersRetrieveSearch,
 					&xUsersRetrieveTweets,
 					&xUsersRetrieveVerifiedFollowers,
-				},
+				}, xUserReads()),
 			},
 			{
 				Name:     "x:users:follow",
@@ -350,14 +350,14 @@ func newCommand() *cli.Command {
 				Name:     "x:communities",
 				Category: "API RESOURCE",
 				Suggest:  true,
-				Commands: []*cli.Command{
+				Commands: slices.Concat([]*cli.Command{
 					&xCommunitiesCreate,
 					&xCommunitiesDelete,
 					&xCommunitiesRetrieveInfo,
 					&xCommunitiesRetrieveMembers,
 					&xCommunitiesRetrieveModerators,
 					&xCommunitiesRetrieveSearch,
-				},
+				}, xCommunityReads()),
 			},
 			{
 				Name:     "x:communities:join",
@@ -376,6 +376,12 @@ func newCommand() *cli.Command {
 					&xCommunitiesTweetsList,
 					&xCommunitiesTweetsListByCommunity,
 				},
+			},
+			{
+				Name:     "x:communities:media",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: xCommunityMediaReads(),
 			},
 			{
 				Name:     "x:accounts",
@@ -419,11 +425,35 @@ func newCommand() *cli.Command {
 				Name:     "x:lists",
 				Category: "API RESOURCE",
 				Suggest:  true,
-				Commands: []*cli.Command{
+				Commands: slices.Concat([]*cli.Command{
 					&xListsRetrieveFollowers,
 					&xListsRetrieveMembers,
 					&xListsRetrieveTweets,
-				},
+				}, xListReads()),
+			},
+			{
+				Name:     "x:community-notes",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: xCommunityNoteReads(),
+			},
+			{
+				Name:     "x:spaces",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: xSpaceReads(),
+			},
+			{
+				Name:     "x:broadcasts",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: xBroadcastReads(),
+			},
+			{
+				Name:     "x:sports",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: xSportReads(),
 			},
 			{
 				Name:     "trends",
