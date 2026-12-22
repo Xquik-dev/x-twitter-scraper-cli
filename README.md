@@ -4,7 +4,7 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This CLI calls the Xquik X (Twitter) data API.
 
-Use this Twitter CLI by Xquik to search tweets, export Twitter followers, download Twitter video, and monitor accounts as JSON.
+Use this X CLI and Twitter CLI by Xquik to search tweets and posts, export Twitter followers, download Twitter video, and monitor accounts as JSON.
 It runs in a terminal, shell script, or CI pipeline.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (1 credit).
 Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
@@ -122,6 +122,8 @@ claude mcp add --transport http xquik https://xquik.com/mcp
 claude mcp login xquik
 ```
 
+You can also run `/mcp` inside Claude Code to authenticate with OAuth 2.1.
+
 Claude and ChatGPT connectors also accept `https://xquik.com/mcp?app=claude` and `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Cursor and Windsurf connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
 Codex connects to `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
@@ -161,7 +163,7 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 ## More ways to install
 
-### Install with Go
+### Install with `go install`
 
 Install [Go](https://go.dev/doc/install) 1.21 or later. Go downloads the toolchain this CLI needs.
 
