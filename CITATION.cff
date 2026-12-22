@@ -16,13 +16,19 @@ license: Apache-2.0
 keywords:
   - Xquik
   - X API
+  - Twitter API
   - X (Twitter) data API
   - Twitter CLI
+  - Twitter API CLI
   - X CLI
+  - X API alternative
   - Twitter scraper
+  - search tweets
   - scrape tweets
   - follower export
   - export Twitter followers
   - TwitterAPI.io alternative
+  - Twitter MCP
+  - Guest Wallets
   - Twitter automation
   - webhooks
