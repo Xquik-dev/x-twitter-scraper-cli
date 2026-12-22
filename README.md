@@ -119,9 +119,10 @@ Native mode exposes one tool per OpenAPI operation.
 
 ```sh
 claude mcp add --transport http xquik https://xquik.com/mcp
+claude mcp login xquik
 ```
 
-Then run `/mcp` inside Claude Code and authenticate with OAuth 2.1.
+You can also run `/mcp` inside Claude Code to authenticate with OAuth 2.1.
 
 Claude and ChatGPT connectors also accept `https://xquik.com/mcp?app=claude` and `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Cursor and Windsurf connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
