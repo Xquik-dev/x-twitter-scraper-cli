@@ -1,8 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.14.0 (2026-12-24)
 
-* `--debug` now masks `Idempotency-Key` and `Proxy-Authorization` as `<REDACTED>` and omits the `Location` response header.
+This release updates HTTP redirect handling, path ID validation, and `--debug` output on top of the updated Go SDK. Commands and flags stay the same as in 0.13.6.
+
+### Changes
+
+* Custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`, since requests to those addresses return HTTP 401. The default base URL is not affected.
+* On a redirect to another scheme, host, or port, the CLI sends the redirected request without the headers tied to the configured address. Requests with a body return an error on HTTP 307 and 308 redirects to another address.
+* Path IDs of `.` or `..` return an error before a request is sent.
+* `--debug` masks `Idempotency-Key` and `Proxy-Authorization` and omits the `Location` response header.
 
 ## 0.13.6 (2026-10-14)
 
