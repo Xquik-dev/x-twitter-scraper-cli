@@ -94,7 +94,7 @@ func TestRunUsesCommandErrorBuffer(t *testing.T) {
 }
 
 func TestRunReportsAPIError(t *testing.T) {
-	request, err := http.NewRequest(http.MethodPost, "https://example.com/resource", nil)
+	request, err := http.NewRequest(http.MethodPost, "https://user:synthetic-password@example.com/resource?q=xquik", nil)
 	require.NoError(t, err)
 	apiError := &xtwitterscraper.Error{
 		Request: request,
@@ -117,6 +117,7 @@ func TestRunReportsAPIError(t *testing.T) {
 	var stderr bytes.Buffer
 
 	assert.Equal(t, 1, run(app, []string{"test"}, unsetEnvironment, &stderr))
-	assert.Contains(t, stderr.String(), `POST "https://example.com/resource": 400 Bad Request`)
+	assert.Contains(t, stderr.String(), `POST "https://user:xxxxx@example.com/resource?q=xquik": 400 Bad Request`)
+	assert.NotContains(t, stderr.String(), "synthetic-password")
 	assert.Contains(t, stderr.String(), "invalid")
 }
