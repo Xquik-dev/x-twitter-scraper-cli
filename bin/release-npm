@@ -291,12 +291,34 @@ publish_package() (
   cd -- "$packages/$1" || return 1
   if [[ "$mode" == github-actions ]]; then
     npm publish --provenance --access public --ignore-scripts \
-      --tag "$dist_tag" --registry "$registry" "$tarball"
+      --tag "$dist_tag" --registry "$registry" --logs-max 0 "${@:2}" "$tarball" 2>&1 |
+      sed -E 's/eyJ[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+|npm_[A-Za-z0-9]{20,}/***/g'
   else
     NPM_CONFIG_TOKEN="$token" bun publish "$tarball" \
       --access public --tag "$dist_tag" --registry "$registry"
   fi
 )
+
+login_works() {
+  local answer="$workspace/login-$1"
+  publish_package "$1" --dry-run --loglevel verbose --color false --fetch-timeout 30000 >"$answer" </dev/null &&
+    grep -Fxq "npm verbose oidc Successfully retrieved and set token" "$answer"
+}
+
+if [[ "$mode" == github-actions ]]; then
+  step "Asking npm to confirm this workflow for each of the ${#missing[@]} packages"
+  unconfirmed=()
+  for name in "${missing[@]}"; do
+    if login_works "$name"; then
+      echo "npm confirmed this workflow for $name."
+    else
+      echo "npm did not confirm this workflow for $name."
+      unconfirmed+=("$name")
+    fi
+  done
+  ((${#unconfirmed[@]} == 0)) ||
+    refuse "Nothing was published. npm did not confirm this workflow for ${unconfirmed[*]}. Rerun once, and check Trusted Publishing on npm for each package that is named again."
+fi
 
 step "Publishing ${#missing[@]} npm packages with the $dist_tag tag"
 for name in "${missing[@]}"; do
