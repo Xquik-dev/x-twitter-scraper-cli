@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* `--debug` now masks `Idempotency-Key` and `Proxy-Authorization` as `<REDACTED>` and omits the `Location` response header.
+
 ## 0.13.6 (2026-10-14)
 
 [Full changelog from v0.13.5 to v0.13.6](https://github.com/Xquik-dev/x-twitter-scraper-cli/compare/v0.13.5...v0.13.6)

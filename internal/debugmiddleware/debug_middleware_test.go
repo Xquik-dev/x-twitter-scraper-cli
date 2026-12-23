@@ -219,7 +219,10 @@ func TestDebugMiddleware(t *testing.T) {
 		req.Header.Set("Cookie", "session="+secretToken+"-cookie")
 		req.Header.Set("X-Api-Key", secretToken+"-x-api-key")
 		req.Header.Set("Api-Key", secretToken+"-api-key")
+		req.Header.Set("Idempotency-Key", secretToken+"-idempotency-key")
+		req.Header.Set("Proxy-Authorization", "Basic "+secretToken+"-proxy-authorization")
 		header := http.Header{}
+		header.Set("Location", "https://example.com/"+secretToken+"-location")
 		header.Set("Set-Cookie", "session="+secretToken+"-set-cookie")
 		header.Set("Content-Type", "application/json")
 		responseBody := `{"secret":"` + secretToken + `-response-body"}`

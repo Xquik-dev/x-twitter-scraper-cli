@@ -25,6 +25,8 @@ var sensitiveHeaders = []string{
 	"api-key",
 	"x-api-key",
 	"cookie",
+	"idempotency-key",
+	"proxy-authorization",
 	"set-cookie",
 }
 
@@ -54,6 +56,7 @@ func (m *RequestLogger) Middleware() Middleware {
 		shown := *resp
 		shown.Header = resp.Header.Clone()
 		shown.Header.Del("Set-Cookie")
+		shown.Header.Del("Location")
 		if respBytes, err := httputil.DumpResponse(&shown, false); err == nil {
 			m.logger.Printf("HTTP Response:\n%s\n", respBytes)
 		}
