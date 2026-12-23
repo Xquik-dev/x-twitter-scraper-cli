@@ -132,7 +132,7 @@ func handleSupportTicketsCreate(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	params := xtwitterscraper.SupportTicketNewParams{}
+	params := xtwitterscraper.SupportTicketNewParams{Body: replacedByRequestBody}
 
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
@@ -282,7 +282,7 @@ func handleSupportTicketsReply(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	params := xtwitterscraper.SupportTicketReplyParams{}
+	params := xtwitterscraper.SupportTicketReplyParams{Body: replacedByRequestBody}
 
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
