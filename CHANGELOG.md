@@ -22,7 +22,7 @@ This release adds 54 read commands across 5 new command groups (`x:broadcasts`, 
 * Custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`, since requests to those addresses return HTTP 401. The default base URL is not affected.
 * On a redirect to another scheme, host, or port, the CLI sends the redirected request without the headers tied to the configured address. Requests with a body return an error on HTTP 307 and 308 redirects to another address.
 * Path IDs of `.` or `..` return an error before a request is sent.
-* `--debug` no longer prints request or response bodies, masks `Idempotency-Key` and `Proxy-Authorization`, and omits the `Set-Cookie` and `Location` response headers.
+* `--debug` logs omit request and response bodies, mask `Idempotency-Key` and `Proxy-Authorization`, omit the `Set-Cookie` and `Location` response headers, and mask query parameter values as `<REDACTED>` while keeping parameter names (for example, `GET /x/tweets/search?q=<REDACTED>`).
 
 ## 0.13.6 (2026-10-14)
 
