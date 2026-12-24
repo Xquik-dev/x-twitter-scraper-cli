@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.14.0 (2026-12-24)
+
+This release adds 54 read commands across 5 new command groups (`x:broadcasts`, `x:communities:media`, `x:community-notes`, `x:spaces`, and `x:sports`) and 5 existing groups, and updates HTTP redirect handling, path ID validation, and `--debug` output on top of Go SDK `0.26.0`. All 124 commands from 0.13.6 keep their names, and every flag keeps its name, default, and required state.
+
+### New read commands
+
+* `x`: `autocomplete-search` (accounts, topics, hashtags, and cashtags suggested for a search), `get-hashflags` (custom hashtag emoji), `get-news-story-versions` (AI news story revisions, oldest first), `get-trend-locations` (trend locations with WOEIDs), `get-trends-history` (past trends of a place), and `search-places` (places on X by name).
+* `x:broadcasts` (new group): `retrieve` (live video broadcast).
+* `x:communities`: `find` (search communities by keyword), `list-popular` (top communities under a topic), `list-suggested` (suggested communities), `list-topics` (community topics and subtopics), `retrieve-analytics` (community activity for the latest period), and `search-members` (search community members by name or username).
+* `x:communities:media` (new group): `list` (community posts with photos or videos, newest first).
+* `x:community-notes` (new group): `retrieve-contributor` (Community Notes contributor with note and rating counts), `list-contributor-notes` (contributor notes, newest first), and `list-contributor-deleted-notes` (deleted contributor notes, newest first).
+* `x:lists`: `retrieve` (public X List) and `retrieve-search` (search public X Lists).
+* `x:spaces` (new group): `retrieve` (live, scheduled, or ended X Space), `retrieve-replay` (ended X Space recording), and `search` (search public X Spaces).
+* `x:sports` (new group, NFL and college football): `list-games` (games with teams and scores), `retrieve-scoreboard` (teams, score, clock, and venue), `retrieve-audience` (live viewers, fan picks, and chat state), `retrieve-box-score` (team totals and player stats), `retrieve-player-props` (NFL player prop lines and odds), `retrieve-plays` (every drive and play), `retrieve-posts` (top or latest game posts), and `retrieve-roster` (NFL rosters for both teams).
+* `x:tweets`: `check-repost` (check for a recent repost), `embed` (website embed HTML), `get-hidden-replies` (author-hidden replies, oldest first), `get-insights` (tweet engagement rates), `get-retweeter-ids` (user IDs of retweeters), `get-subtitles` (video caption tracks), `list-top` (highest-ranked tweets over the last day, week, or month), `resolve-links` (where `t.co` links lead), and `translate` (X translation of a tweet).
+* `x:users`: `check-shadowban` (check for search bans, reply deboosting, and other limits), `retrieve-affiliates` (organization affiliate accounts), `retrieve-articles` (user Articles tab, newest first), `retrieve-batch-tweets` (newest posts of several users), `retrieve-follower-audit` (quality score of newest followers), `retrieve-follower-ids` (follower user IDs, newest first), `retrieve-following-ids` (following user IDs, newest first), `retrieve-highlights` (user Highlights tab), `retrieve-insights` (engagement and posting rates), `retrieve-list-memberships` (public X Lists including a user), `retrieve-lists` (public X Lists created by a user), `retrieve-live` (whether a user is broadcasting live video), `retrieve-similar` (accounts X names as similar to a user), `retrieve-subscriptions` (creators a user subscribes to), and `translate-bio` (X translation of a user's bio).
+
+### Changes
+
+* Custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`, since requests to those addresses return HTTP 401. The default base URL is not affected.
+* On a redirect to another scheme, host, or port, the CLI sends the redirected request without the headers tied to the configured address. Requests with a body return an error on HTTP 307 and 308 redirects to another address.
+* Path IDs of `.` or `..` return an error before a request is sent.
+* `--debug` logs omit request and response bodies, mask `Idempotency-Key` and `Proxy-Authorization`, omit the `Set-Cookie` and `Location` response headers, and mask query parameter values as `<REDACTED>` while keeping parameter names (for example, `GET /x/tweets/search?q=<REDACTED>`).
+
 ## 0.13.6 (2026-10-14)
 
 [Full changelog from v0.13.5 to v0.13.6](https://github.com/Xquik-dev/x-twitter-scraper-cli/compare/v0.13.5...v0.13.6)

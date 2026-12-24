@@ -211,9 +211,11 @@ func handleXAccountsList(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
+	params := xtwitterscraper.XAccountListParams{}
+
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.X.Accounts.List(ctx, options...)
+	_, err = client.X.Accounts.List(ctx, params, options...)
 	if err != nil {
 		return err
 	}
@@ -280,9 +282,11 @@ func handleXAccountsBulkRetry(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
+	params := xtwitterscraper.XAccountBulkRetryParams{}
+
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.X.Accounts.BulkRetry(ctx, options...)
+	_, err = client.X.Accounts.BulkRetry(ctx, params, options...)
 	if err != nil {
 		return err
 	}

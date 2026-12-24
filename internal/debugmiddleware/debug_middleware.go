@@ -10,7 +10,6 @@ import (
 	"log"
 	"net/http"
 	"net/http/httputil"
-	"reflect"
 	"strings"
 )
 
@@ -25,6 +24,8 @@ var sensitiveHeaders = []string{
 	"api-key",
 	"x-api-key",
 	"cookie",
+	"idempotency-key",
+	"proxy-authorization",
 	"set-cookie",
 }
 
@@ -54,6 +55,7 @@ func (m *RequestLogger) Middleware() Middleware {
 		shown := *resp
 		shown.Header = resp.Header.Clone()
 		shown.Header.Del("Set-Cookie")
+		shown.Header.Del("Location")
 		if respBytes, err := httputil.DumpResponse(&shown, false); err == nil {
 			m.logger.Printf("HTTP Response:\n%s\n", respBytes)
 		}
@@ -90,11 +92,20 @@ func (m *RequestLogger) redact(req *http.Request) *http.Request {
 		}
 	}
 
-	if reflect.DeepEqual(req.Header, redactedHeaders) {
-		return req
-	}
-
 	redacted := req.Clone(req.Context())
 	redacted.Header = redactedHeaders
+	if redacted.URL != nil {
+		redacted.URL.RawQuery = redactQuery(redacted.URL.RawQuery)
+	}
 	return redacted
+}
+
+func redactQuery(query string) string {
+	pairs := strings.Split(query, "&")
+	for index, pair := range pairs {
+		if name, _, found := strings.Cut(pair, "="); found {
+			pairs[index] = name + "=" + redactedPlaceholder
+		}
+	}
+	return strings.Join(pairs, "&")
 }
