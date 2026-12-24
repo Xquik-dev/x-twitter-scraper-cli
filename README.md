@@ -6,7 +6,7 @@ This CLI calls the Xquik X (Twitter) data API.
 
 Use this X CLI and Twitter CLI by Xquik to search tweets and posts, export Twitter followers, download Twitter video, and monitor accounts as JSON.
 It runs in a terminal, shell script, or CI pipeline.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), and Business plans drop that rate to USD 0.000119 (USD 0.119 per 1,000).
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.00012.
 Empty searches, failed calls, retries, and filtered-out rows cost 0 credits, and Xquik offers no free tier on xquik.com or marketplaces.
 Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
 Connected X accounts serve only posting and write actions.
@@ -18,7 +18,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -133,7 +133,7 @@ For public documentation search in an agent, add `https://docs.xquik.com/mcp` pe
 ## Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` with `service_discontinued`.
-Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), with 0 credits billed on empty, failed, or filtered searches.
+Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result, with 0 credits billed on empty, failed, or filtered searches.
 
 Shell pipelines that called `api.twitterapi.io` can switch directly to this CLI for JSON, JSONL, or YAML output, or move REST calls to `https://xquik.com/api/v1` with the same `x-api-key` header and `next_cursor` pagination.
 `x:tweets search` accepts `--limit`, while timeline, follower, following, and reply commands accept `--page-size`.
@@ -315,14 +315,14 @@ This CLI calls the Xquik REST API, not the official X API, with pay-per-use X (T
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
 Empty filtered searches, failed calls, invalid input, estimates, and exports cost 0 credits.
 Xquik offers no free tier on xquik.com or marketplaces, including Apify and RapidAPI.
-Official X API pay-per-usage docs list $0.005 per post read (USD 5.00 per 1,000), compared with USD 0.00015 on Xquik PAYG and USD 0.000119 on Business.
+Official X API pay-per-usage docs list $0.005 per post read, compared with USD 0.00015 on Xquik PAYG and USD 0.00012 on Business.
 
-| Plan | Price | Included credits | Rate per 1,000 results | Rollover |
+| Plan | Price | Included credits | Rate per result | Rollover |
 | --- | --- | --- | --- | --- |
-| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.15 (USD 0.00015 per credit) | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.143 (USD 0.000143 each, saves 4% versus PAYG) | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.129 (USD 0.000129 each, saves 14% versus PAYG) | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (USD 0.000119 each, saves 20% versus PAYG) | Unused credits carry over |
+| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 | Credits never expire |
+| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.000143 (saves 4% versus PAYG) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.000129 (saves 14% versus PAYG) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.00012 (saves 20% versus PAYG) | Unused credits carry over |
 
 Each operation uses the credit rates below.
 
