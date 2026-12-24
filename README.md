@@ -334,7 +334,7 @@ Each operation uses the credit rates below.
 | X Article read | 5 credits per article | USD 0.00075 |
 | Direct messages, media uploads, and standard write actions (likes, reposts, bookmarks, follows, deletes) | 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails) | USD 0.0015 |
 | Posts, tweets, and replies (`x:tweets create`, `POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
-| Active account, keyword, or tweet monitor | 30 credits per active monitor-hour (account and keyword monitors check every second, tweet monitors check every 2 to 4 seconds, webhooks included) | USD 0.0045 per hour |
+| Active account, keyword, or tweet monitor | 30 credits per active monitor-hour (webhooks included) | USD 0.0045 per hour |
 | Empty, failed, or filtered-out searches, invalid input, estimates, and exports | 0 credits | USD 0 |
 
 Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
