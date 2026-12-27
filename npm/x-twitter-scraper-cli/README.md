@@ -19,7 +19,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -108,7 +108,7 @@ Read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://do
 ## Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` with `service_discontinued`.
-Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), with 0 credits billed on empty, failed, or filtered searches.
+Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result, with 0 credits billed on empty, failed, or filtered searches.
 Switch shell scripts directly to `x-twitter-scraper x:tweets search --q "..." --limit 20 --format json` or point REST calls to `https://xquik.com/api/v1` with the same `x-api-key` header and `next_cursor` pagination.
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
@@ -136,12 +136,12 @@ Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, fi
 Empty filtered searches, failed calls, invalid input, estimates, and exports cost 0 credits.
 Xquik offers no free tier on xquik.com or marketplaces, including Apify and RapidAPI.
 
-| Plan | Price | Included credits | Rate per 1,000 results | Rollover |
+| Plan | Price | Included credits | Rate per result | Rollover |
 | --- | --- | --- | --- | --- |
-| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.15 (USD 0.00015 per credit) | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.143 (saves 4% versus PAYG) | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.129 (saves 14% versus PAYG) | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (saves 20% versus PAYG) | Unused credits carry over |
+| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 | Credits never expire |
+| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.000143 (saves 4% versus PAYG) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.000129 (saves 14% versus PAYG) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.00012 (saves 20% versus PAYG) | Unused credits carry over |
 
 Public tweet, profile, follower, and reply reads cost 1 credit per delivered result (USD 0.00015 PAYG).
 Live trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
