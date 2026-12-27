@@ -6,7 +6,7 @@ This CLI calls the Xquik X (Twitter) data API.
 
 Use this X CLI and Twitter CLI by Xquik to search tweets and posts, export Twitter followers, download Twitter video, and monitor accounts as JSON.
 It runs in a terminal, shell script, or CI pipeline.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.00012.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.000119.
 Empty searches, failed calls, retries, and filtered-out rows cost 0 credits, and Xquik offers no free tier on xquik.com or marketplaces.
 Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
 Connected X accounts serve only posting and write actions.
