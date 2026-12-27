@@ -58,7 +58,7 @@ func run(
 
 		var apierr *xtwitterscraper.Error
 		if errors.As(err, &apierr) {
-			fmt.Fprintf(stderr, "%s %q: %d %s\n", apierr.Request.Method, apierr.Request.URL, apierr.Response.StatusCode, http.StatusText(apierr.Response.StatusCode))
+			fmt.Fprintf(stderr, "%s %q: %d %s\n", apierr.Request.Method, apierr.Request.URL.Redacted(), apierr.Response.StatusCode, http.StatusText(apierr.Response.StatusCode))
 			format := app.String("format-error")
 			json := gjson.Parse(apierr.RawJSON())
 			showErr := cmd.ShowJSON(json, cmd.ShowJSONOpts{
