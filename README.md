@@ -1,6 +1,6 @@
 # X (Twitter) CLI and Twitter scraper
 
-Use this Twitter CLI to search tweets and posts, export followers, and monitor Twitter accounts as JSON.
+Use this X CLI and Twitter CLI to search tweets and posts, export followers, and monitor Twitter accounts as JSON.
 Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
 Connected X accounts serve only posting and write actions.
 
