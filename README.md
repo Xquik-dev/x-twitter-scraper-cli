@@ -16,7 +16,7 @@ x-twitter-scraper x:tweets search --q "from:NASA" --limit 2 --format json
 
 Export `X_TWITTER_SCRAPER_API_KEY` from [dashboard.xquik.com/en/api-keys](https://dashboard.xquik.com/en/api-keys) after signing up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), or try once with `npx x-twitter-scraper-cli --help`.
 npm installs only your platform binary, and `x-twitter-scraper credits retrieve-balance` checks your balance for 0 credits.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.00012 on Business), empty or failed calls cost 0 credits, and there is no free tier on xquik.com or marketplaces.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.00012 on Business), empty or failed reads cost 0 credits, and there is no free tier on xquik.com or marketplaces.
 Read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview), or [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
 
 ## Twitter CLI and Twitter monitor commands
@@ -128,7 +128,7 @@ You can also run `/mcp` inside Claude Code to authenticate with OAuth 2.1.
 
 Claude and ChatGPT connectors also accept `https://xquik.com/mcp?app=claude` and `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Cursor and Windsurf connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
-Codex connects to `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
+Codex connects to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`. In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
 For public documentation search in an agent, add `https://docs.xquik.com/mcp` per the [Docs MCP guide](https://docs.xquik.com/mcp/docs-mcp), or read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ## Migrating from TwitterAPI.io
@@ -258,7 +258,7 @@ This CLI calls the Xquik REST API, not the official X API, with pay-per-use X (T
 ### How does X (Twitter) API pricing work?
 
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
-Empty filtered searches, failed calls, invalid input, estimates, and exports cost 0 credits.
+Empty filtered searches, failed reads, invalid input, estimates, and exports cost 0 credits. Failed writes cost 0 write credits, while completed X sign-ins stay charged in `signInCredits`.
 Xquik offers no free tier on xquik.com or marketplaces, including Apify and RapidAPI.
 Official X API pay-per-usage docs list $0.005 per post read (USD 5.00 per 1,000), compared with USD 0.00015 on Xquik PAYG and USD 0.00012 on Business.
 
@@ -277,7 +277,7 @@ Each operation uses the credit rates below.
 | Trend reads (`/x/trends`, `/trends`) | 1 credit per request, however many trends it returns | USD 0.00015 per request |
 | AI post analysis | 2 credits per analyzed post | USD 0.00030 |
 | X Article read | 5 credits per article | USD 0.00075 |
-| Direct messages, media uploads, and standard write actions (likes, reposts, bookmarks, follows, deletes) | 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails) | USD 0.0015 |
+| Direct messages, media uploads, and standard write actions (likes, reposts, bookmarks, follows, deletes) | 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails. | USD 0.0015 |
 | Posts, tweets, and replies (`x:tweets create`, `POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
 | Active account, keyword, or tweet monitor | 30 credits per active monitor-hour. Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks. Webhooks are included. | USD 0.0045 per hour |
 | Empty, failed, or filtered-out searches, invalid input, estimates, and exports | 0 credits | USD 0 |
