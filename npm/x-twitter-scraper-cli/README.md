@@ -9,8 +9,7 @@ Use this X (Twitter) CLI to search tweets, export X (Twitter) followers, and dow
 Run X (Twitter) search, read profiles, and monitor X (Twitter) accounts in a terminal.
 Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit).
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
-Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -133,7 +132,7 @@ Run any command with `--help` to inspect flags.
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
-Empty filtered searches, failed calls, invalid input, estimates, and exports cost 0 credits.
+Empty filtered searches, failed reads, invalid input, estimates, and exports cost 0 credits. Failed writes cost 0 write credits, while completed X sign-ins stay charged in `signInCredits`.
 Xquik offers no free tier on xquik.com or marketplaces, including Apify and RapidAPI.
 
 | Plan | Price | Included credits | Rate per result | Rollover |
@@ -147,7 +146,7 @@ Public tweet, profile, follower, and reply reads cost 1 credit per delivered res
 Live trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
 Trend history (`x get-trends-history`) costs 1 credit per returned list, and trend locations (`x get-trend-locations`) cost 1 credit per returned location.
 AI post analysis costs 2 credits, and X Articles cost 5 credits.
-Direct messages and standard write actions cost 10 credits per completed write (plus 10 credits for a fresh X sign-in).
+Direct messages and standard write actions cost 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails.
 Tweets and replies cost 30 credits text-only (plus 2 credits per started media MB).
 Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour.
 Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) before your first paid request.
@@ -156,8 +155,8 @@ Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billin
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads run on Xquik's own infrastructure and need only an Xquik API key or prepaid guest key.
-Connected X (Twitter) accounts serve only posting and write actions, such as publishing tweets, replies, likes, reposts, follows, and direct messages.
+No. Public reads need only an Xquik API key or a prepaid guest key.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Is this the official X API?
