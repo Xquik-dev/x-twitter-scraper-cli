@@ -149,7 +149,7 @@ Trend history (`x get-trends-history`) costs 1 credit per returned list, and tre
 AI post analysis costs 2 credits, and X Articles cost 5 credits.
 Direct messages and standard write actions cost 10 credits per completed write (plus 10 credits for a fresh X sign-in).
 Tweets and replies cost 30 credits text-only (plus 2 credits per started media MB).
-Active monitors cost 30 credits per active monitor-hour.
+Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour.
 Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) before your first paid request.
 
 ## Questions

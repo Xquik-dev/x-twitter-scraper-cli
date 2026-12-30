@@ -16,7 +16,7 @@ import (
 
 var monitorsKeywordsCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Creates a keyword monitor. Keyword monitors are unlimited. Active monitors check\nevery 1 second and cost 30 credits per hour. Events and webhook deliveries are\nincluded. Creation requires available credits for the first hourly charge.",
+	Usage:   "Creates a keyword monitor, with no count limit. Active keyword monitors cost 60\ncredits an hour, events & webhook deliveries included. That hourly price is a\nmonitor's only charge. Creation needs the 60 credits of the first hour.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.StringList{
