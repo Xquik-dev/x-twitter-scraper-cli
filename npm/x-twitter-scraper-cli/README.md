@@ -9,8 +9,7 @@ Use this X (Twitter) CLI to search tweets, export X (Twitter) followers, and dow
 Run X (Twitter) search, read profiles, and monitor X (Twitter) accounts in a terminal.
 Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit).
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
-Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -156,8 +155,8 @@ Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billin
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads run on Xquik's own infrastructure and need only an Xquik API key or prepaid guest key.
-Connected X (Twitter) accounts serve only posting and write actions, such as publishing tweets, replies, likes, reposts, follows, and direct messages.
+No. Public reads need only an Xquik API key or a prepaid guest key.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Is this the official X API?

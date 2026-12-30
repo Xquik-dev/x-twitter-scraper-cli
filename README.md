@@ -1,8 +1,7 @@
 # X (Twitter) CLI and Twitter scraper
 
 Use this X CLI and Twitter CLI to search tweets and posts, export followers, and monitor Twitter accounts as JSON.
-Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Install via [npm](https://www.npmjs.com/package/x-twitter-scraper-cli) ([Node.js](https://nodejs.org) 18+) and search tweets as JSON.
 
@@ -232,8 +231,8 @@ Run `bin/check-local` before opening a pull request (it posts the `xquik-local-c
 
 ### Do I need an X (Twitter) login or developer account?
 
-No. Public reads run on Xquik's own infrastructure and need only an Xquik API key or prepaid guest key.
-Connected X (Twitter) accounts serve only posting and write actions, such as publishing tweets, replies, likes, reposts, follows, and direct messages.
+No. Public reads need only an Xquik API key or a prepaid guest key.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Which output formats does the Twitter CLI support?
