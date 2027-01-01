@@ -287,7 +287,7 @@ Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com
 
 ### What are the X (Twitter) API rate limits?
 
-Standard buckets allow 500 reads per second, 6,000 resource changes per 60 seconds, and 120 connected X (Twitter) write actions per 60 seconds.
+Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
 Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-limits) for 429 recovery.
 
 ## More Xquik tools
