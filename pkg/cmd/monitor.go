@@ -16,7 +16,7 @@ import (
 
 var monitorsCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Creates an account monitor, with no count limit. Active account monitors check\nevery second for 40 credits an hour, events & webhook deliveries included. That\nhourly price is a monitor's only charge. Creation needs the 40 credits of the\nfirst hour.",
+	Usage:   "Creates an account monitor, with no count limit. Active account monitors check\nevery 1 to 3 seconds for accounts that posted within 2 hours and about every 10\nseconds for quieter accounts, and cost 40 credits an hour, events and webhook\ndeliveries included. That hourly price is a monitor's only charge. Creation\nneeds the 40 credits of the first hour.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.StringList{
