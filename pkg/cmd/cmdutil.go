@@ -5,6 +5,7 @@
 package cmd
 
 import (
+	cryptorand "crypto/rand"
 	"fmt"
 	"io"
 	"mime"
@@ -12,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Xquik-dev/x-twitter-scraper-cli/internal/jsonview"
@@ -38,6 +40,45 @@ func ValidateBaseURL(value, source string) error {
 	return nil
 }
 
+var idempotencyRandRead = cryptorand.Read
+
+func generateIdempotencyKey() (string, error) {
+	var b [16]byte
+	if _, err := idempotencyRandRead(b[:]); err != nil {
+		return "", fmt.Errorf("failed to generate Idempotency-Key: %w", err)
+	}
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	return fmt.Sprintf("%08x-%04x-%04x-%04x-%012x",
+		b[0:4], b[4:6], b[6:8], b[8:10], b[10:16]), nil
+}
+
+func idempotencyKeyMiddleware() option.Middleware {
+	var mu sync.Mutex
+	var currentKey string
+	return func(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
+		switch strings.ToUpper(req.Method) {
+		case http.MethodGet, http.MethodHead, http.MethodOptions, http.MethodTrace:
+			return next(req)
+		}
+		if req.Header.Get("Idempotency-Key") == "" {
+			mu.Lock()
+			if currentKey == "" || req.Header.Get("X-Stainless-Retry-Count") == "0" {
+				key, err := generateIdempotencyKey()
+				if err != nil {
+					mu.Unlock()
+					return nil, err
+				}
+				currentKey = key
+			}
+			key := currentKey
+			mu.Unlock()
+			req.Header.Set("Idempotency-Key", key)
+		}
+		return next(req)
+	}
+}
+
 func getDefaultRequestOptions(cmd *cli.Command) []option.RequestOption {
 	opts := []option.RequestOption{
 		option.WithHeader("User-Agent", fmt.Sprintf("XTwitterScraper/CLI %s", Version)),
@@ -45,6 +86,7 @@ func getDefaultRequestOptions(cmd *cli.Command) []option.RequestOption {
 		option.WithHeader("X-Stainless-Package-Version", Version),
 		option.WithHeader("X-Stainless-Runtime", "cli"),
 		option.WithHeader("X-Stainless-CLI-Command", cmd.FullName()),
+		option.WithMiddleware(idempotencyKeyMiddleware()),
 	}
 	if cmd.IsSet("api-key") {
 		opts = append(opts, option.WithAPIKey(cmd.String("api-key")))
