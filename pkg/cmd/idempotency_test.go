@@ -55,7 +55,7 @@ func TestIdempotencyKeyMiddleware(t *testing.T) {
 	if err := client.Get(context.Background(), "x/users/NASA", nil, nil); err != nil {
 		t.Fatalf("GET failed: %v", err)
 	}
-	if err := client.Post(context.Background(), "draws", map[string]any{"tweetUrl": "https://x.com/a/status/1"}, nil); err != nil {
+	if err := client.Post(context.Background(), "draws", map[string]string{"tweetUrl": "https://x.com/a/status/1"}, nil); err != nil {
 		t.Fatalf("first POST failed: %v", err)
 	}
 	if err := client.Delete(context.Background(), "monitors/42", nil, nil); err != nil {
@@ -64,7 +64,7 @@ func TestIdempotencyKeyMiddleware(t *testing.T) {
 	if err := client.Post(
 		context.Background(),
 		"draws",
-		map[string]any{"tweetUrl": "https://x.com/a/status/2"},
+		map[string]string{"tweetUrl": "https://x.com/a/status/2"},
 		nil,
 		option.WithHeader("Idempotency-Key", "caller-cli-key"),
 	); err != nil {
