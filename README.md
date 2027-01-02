@@ -1,14 +1,58 @@
-# X (Twitter) Scraper CLI by Xquik
+# X (Twitter) CLI and Twitter scraper
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+Use this X CLI and Twitter CLI to search tweets and posts, export followers, and monitor Twitter accounts as JSON.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+
+Install via [npm](https://www.npmjs.com/package/x-twitter-scraper-cli) ([Node.js](https://nodejs.org) 18+) and search tweets as JSON.
+
+```sh
+npm install --global x-twitter-scraper-cli
+x-twitter-scraper x:tweets search --q "from:NASA" --limit 2 --format json
+```
+
+```json
+{"tweets":[{"id":"2102761519985332442","text":"Meet Messier 106, a spiral galaxy.","likeCount":9775}],"has_next_page":true,"next_cursor":"xqcv1_example"}
+```
+
+Export `X_TWITTER_SCRAPER_API_KEY` from [dashboard.xquik.com/en/api-keys](https://dashboard.xquik.com/en/api-keys) after signing up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), or try once with `npx x-twitter-scraper-cli --help`.
+npm installs only your platform binary, and `x-twitter-scraper credits retrieve-balance` checks your balance for 0 credits.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.00012 on Business), empty or failed reads cost 0 credits, and there is no free tier on xquik.com or marketplaces.
+Read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview), or [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
+
+## Twitter CLI and Twitter monitor commands
+
+Each command follows `x-twitter-scraper [resource] <command> [flags...]`. Run `--help` before adding flags.
+
+| Task | Start command |
+| --- | --- |
+| Search tweets with Twitter advanced search | `x-twitter-scraper x:tweets search --help` |
+| Get a single tweet | `x-twitter-scraper x:tweets retrieve --help` |
+| Get a tweet thread | `x-twitter-scraper x:tweets get-thread --help` |
+| Get tweet replies | `x-twitter-scraper x:tweets get-replies --help` |
+| Get a user's tweets | `x-twitter-scraper x:users retrieve-tweets --help` |
+| Scrape Twitter followers | `x-twitter-scraper x:users retrieve-followers --help` |
+| Export following accounts | `x-twitter-scraper x:users retrieve-following --help` |
+| Check a Twitter shadowban | `x-twitter-scraper x:users check-shadowban --help` |
+| Run a follower audit | `x-twitter-scraper x:users retrieve-follower-audit --help` |
+| Download Twitter video or media | `x-twitter-scraper x:media download --help` |
+| Read Twitter trends | `x-twitter-scraper x get-trends --help` |
+| Read an X Article | `x-twitter-scraper x get-article --help` |
+| Translate a tweet | `x-twitter-scraper x:tweets translate --help` |
+| Find X Spaces and search Twitter Spaces | `x-twitter-scraper x:spaces search --help` |
+| Export a tweet archive or dataset | `x-twitter-scraper extractions estimate-cost --help` |
+| Monitor a Twitter account | `x-twitter-scraper monitors create --help` |
+| Monitor a keyword | `x-twitter-scraper monitors:keywords create --help` |
+| Manage X (Twitter) webhooks | `x-twitter-scraper webhooks create --help` |
+| Post a tweet or reply (connected X account) | `x-twitter-scraper x:tweets create --help` |
+| Send a direct message (connected X account) | `x-twitter-scraper x:dm send --help` |
+| Check credit balance (0 credits) | `x-twitter-scraper credits retrieve-balance --help` |
+
+## Demo and benchmarks
+
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This CLI calls the Xquik X (Twitter) data API.
-
-Use this Twitter CLI by Xquik to search tweets, export Twitter followers, download Twitter video, and monitor accounts as JSON.
-It runs in a terminal, shell script, or CI pipeline.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (1 credit).
-Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -17,51 +61,9 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
-
-## Install the Twitter CLI
-
-Install [Node.js](https://nodejs.org) 18 or later, then install the [npm package](https://www.npmjs.com/package/x-twitter-scraper-cli).
-
-```sh
-npm install --global x-twitter-scraper-cli
-```
-
-Or run the CLI once without installing it.
-
-```sh
-npx x-twitter-scraper-cli --help
-```
-
-npm installs only the build for your platform. Nothing downloads when the CLI runs.
-
-## Scrape tweets from the X (Twitter) CLI
-
-Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
-Create an Xquik X (Twitter) API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys) and export it.
-
-```sh
-export X_TWITTER_SCRAPER_API_KEY="your-api-key"
-```
-
-Verify your key and credit balance for 0 credits.
-
-```sh
-x-twitter-scraper credits retrieve-balance
-```
-
-This command returns 10 recent X (Twitter) posts from 1 account as JSON.
-
-```sh
-x-twitter-scraper x:tweets search \
-  --q "from:elonmusk" \
-  --limit 10 \
-  --format json
-```
-
-Next, read the [CLI guide](https://docs.xquik.com/sdks/cli), [REST API reference](https://docs.xquik.com/api-reference/overview), [MCP guide](https://docs.xquik.com/mcp/overview), or [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
 
 ## Guest wallets, direct MPP & remote MCP
 
@@ -122,17 +124,32 @@ claude mcp add --transport http xquik https://xquik.com/mcp
 claude mcp login xquik
 ```
 
+You can also run `/mcp` inside Claude Code to authenticate with OAuth 2.1.
+
 Claude and ChatGPT connectors also accept `https://xquik.com/mcp?app=claude` and `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Cursor and Windsurf connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
-Codex connects to `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
+Codex connects to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`. In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
 For public documentation search in an agent, add `https://docs.xquik.com/mcp` per the [Docs MCP guide](https://docs.xquik.com/mcp/docs-mcp), or read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ## Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` with `service_discontinued`.
-Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), with 0 credits billed on empty, failed, or filtered searches.
+Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result, with 0 credits billed on empty, failed, or filtered searches.
 
 Shell pipelines that called `api.twitterapi.io` can switch directly to this CLI for JSON, JSONL, or YAML output, or move REST calls to `https://xquik.com/api/v1` with the same `x-api-key` header and `next_cursor` pagination.
+`x:tweets search` accepts `--limit`, while timeline, follower, following, and reply commands accept `--page-size`.
+
+| Discontinued TwitterAPI.io route | Xquik CLI command | REST route |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | `x-twitter-scraper x:tweets search --q "AI agents" --limit 20` | `GET /x/tweets/search` |
+| `GET /twitter/tweets` | `x-twitter-scraper x:tweets retrieve --id "<tweet_id>"` | `GET /x/tweets/{id}` |
+| `GET /twitter/tweet/replies` | `x-twitter-scraper x:tweets get-replies --id "<tweet_id>" --page-size 20` | `GET /x/tweets/{id}/replies` |
+| `GET /twitter/user/info` | `x-twitter-scraper x:users retrieve --id "<username>"` | `GET /x/users/{id}` |
+| `GET /twitter/user/last_tweets` | `x-twitter-scraper x:users retrieve-tweets --id "<username>" --page-size 20` | `GET /x/users/{id}/tweets` |
+| `GET /twitter/user/followers` | `x-twitter-scraper x:users retrieve-followers --id "<username>" --page-size 50` | `GET /x/users/{id}/followers` |
+| `GET /twitter/user/followings` | `x-twitter-scraper x:users retrieve-following --id "<username>" --page-size 50` | `GET /x/users/{id}/following` |
+| `GET /twitter/trends` | `x-twitter-scraper x get-trends` | `GET /x/trends` |
+| `POST /twitter/create_tweet_v2` | `x-twitter-scraper x:tweets create --account "@handle" --text "Hello" --idempotency-key "$uuid"` | `POST /x/tweets` |
 
 ```sh
 x-twitter-scraper x:tweets search \
@@ -141,7 +158,7 @@ x-twitter-scraper x:tweets search \
   --format json
 ```
 
-Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for endpoint mappings and diffs.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) or the [official X API migration guide](https://docs.xquik.com/alternatives/x-api) for endpoint mappings and diffs.
 
 <!-- trust:start -->
 
@@ -151,72 +168,32 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 [![X (Twitter) API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/en/benchmarks#speed)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13732/badge)](https://www.bestpractices.dev/projects/13732)
 
-- 84,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 84739 -->
+- 90,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 90758 -->
 - 24.2 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/en/benchmarks#speed)) <!-- trust:rest-p99 24197 -->
 - This repo meets the OpenSSF Best Practices passing criteria ([source](https://www.bestpractices.dev/projects/13732)) <!-- trust:openssf-x-twitter-scraper-cli 1 -->
 
-Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 
 ## More ways to install
 
-### Install with Go
+### Install with `go install`
 
-Install [Go](https://go.dev/doc/install) 1.21 or later. Go downloads the toolchain this CLI needs.
+Install [Go](https://go.dev/doc/install) 1.21 or later (module docs on [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-cli)). Go downloads the toolchain this CLI needs.
 
 ```sh
 go install 'github.com/Xquik-dev/x-twitter-scraper-cli/cmd/x-twitter-scraper@latest'
 ```
 
-Go writes the binary to `$GOBIN` or `$(go env GOPATH)/bin`.
-If the command is unavailable, add that directory to `PATH`.
-
-```sh
-export PATH="$PATH:$(go env GOPATH)/bin"
-```
+Go writes the binary to `$GOBIN` or `$(go env GOPATH)/bin`. Add that directory to `PATH` (`export PATH="$PATH:$(go env GOPATH)/bin"`) if needed.
 
 ### Download a release
 
-Each [GitHub release](https://github.com/Xquik-dev/x-twitter-scraper-cli/releases) has archives for macOS, Linux & Windows.
-Linux users can also pick a `.deb`, `.rpm`, `.apk` or Arch Linux package.
-Compare each download with the release's checksums file.
+Each [GitHub release](https://github.com/Xquik-dev/x-twitter-scraper-cli/releases) includes macOS, Linux, and Windows archives plus `.deb`, `.rpm`, `.apk`, and Arch Linux packages with checksums.
+From a cloned repository, run `./scripts/run args...`.
 
-From a cloned repository, run `./scripts/run args...` instead.
-
-## Twitter scraper commands
-
-Each command follows the same shape.
-
-```sh
-x-twitter-scraper [resource] <command> [flags...]
-```
-
-Run a command with `--help` before you add flags.
-
-| Task | Start command |
-| --- | --- |
-| Search tweets with Twitter advanced search | `x-twitter-scraper x:tweets search --help` |
-| Get a single tweet | `x-twitter-scraper x:tweets retrieve --help` |
-| Get a tweet thread | `x-twitter-scraper x:tweets get-thread --help` |
-| Get tweet replies | `x-twitter-scraper x:tweets get-replies --help` |
-| Get a user's tweets | `x-twitter-scraper x:users retrieve-tweets --help` |
-| Scrape Twitter followers | `x-twitter-scraper x:users retrieve-followers --help` |
-| Export following accounts | `x-twitter-scraper x:users retrieve-following --help` |
-| Check a Twitter shadowban | `x-twitter-scraper x:users check-shadowban --help` |
-| Run a follower audit | `x-twitter-scraper x:users retrieve-follower-audit --help` |
-| Download Twitter video or media | `x-twitter-scraper x:media download --help` |
-| Read Twitter trends | `x-twitter-scraper x get-trends --help` |
-| Read an X Article | `x-twitter-scraper x get-article --help` |
-| Translate a tweet | `x-twitter-scraper x:tweets translate --help` |
-| Find X Spaces and search Twitter Spaces | `x-twitter-scraper x:spaces search --help` |
-| Export a tweet archive or dataset | `x-twitter-scraper extractions estimate-cost --help` |
-| Monitor an account | `x-twitter-scraper monitors create --help` |
-| Monitor a keyword | `x-twitter-scraper monitors:keywords create --help` |
-| Manage X (Twitter) webhooks | `x-twitter-scraper webhooks create --help` |
-| Post a tweet or reply (connected X account) | `x-twitter-scraper x:tweets create --help` |
-| Send a direct message (connected X account) | `x-twitter-scraper x:dm send --help` |
-| Check credit balance (0 credits) | `x-twitter-scraper credits retrieve-balance --help` |
+## Environment variables and flags
 
 ### Environment variables
 
@@ -244,50 +221,34 @@ Debug logs may contain private response data. Do not share them.
 
 ### Passing files as arguments
 
-Prefix a path with `@` to send its contents.
+Prefix a path with `@` (`--arg @abe.jpg`), escape a literal `@` (`--username '\@abe'`), or use `@file://` for text and `@data://` for base64 (`--arg @data://file.txt`).
 
-```bash
-x-twitter-scraper <command> --arg @abe.jpg
-```
+## Checks and releases
 
-Use file references inside JSON or YAML.
-
-```bash
-x-twitter-scraper <command> --arg '{image: "@abe.jpg"}'
-# The same input as YAML.
-x-twitter-scraper <command> <<YAML
-arg:
-  image: "@abe.jpg"
-YAML
-```
-
-Escape a leading `@` when sending a literal value.
-
-```bash
-x-twitter-scraper <command> --username '\@abe'
-```
-
-JSON endpoints detect text and binary files.
-Use `@file://` for text, `@data://` for base64, and 3 slashes for absolute paths.
-
-```bash
-x-twitter-scraper <command> --arg @data://file.txt
-```
-
-## Checks & releases
-
-Run `bin/check-local` before you open a pull request.
-It posts the result as the `xquik-local-checks` commit status.
-Maintainers publish releases from `main` with `bin/release-local`.
-`bin/release-local --dry-run` builds every release asset and publishes nothing.
+Run `bin/check-local` before opening a pull request (it posts the `xquik-local-checks` commit status). Maintainers publish from `main` with `bin/release-local` (`--dry-run` builds assets without publishing).
 
 ## Questions
 
-### Do I need an X (Twitter) developer account?
+### Do I need an X (Twitter) login or developer account?
 
-No. Public reads run on Xquik's own infrastructure and need only an Xquik API key or prepaid guest key.
-Connected X (Twitter) accounts serve only posting and write actions, such as publishing tweets, replies, likes, reposts, follows, and direct messages.
+No. Public reads need only an Xquik API key or a prepaid guest key.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
+
+### Which output formats does the Twitter CLI support?
+
+Pass `--format` with `auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, or `yaml`.
+Filter fields with `--transform` using GJSON syntax, or pass `-r` (`--raw-output`) for unquoted strings in shell scripts.
+
+### Can I use this CLI in cron jobs or CI pipelines?
+
+Yes. Store `X_TWITTER_SCRAPER_API_KEY` or `X_TWITTER_SCRAPER_BEARER_TOKEN` in your cron or CI secrets and pass `--format json` or `--format jsonl` for non-interactive output.
+You can install globally via npm, run with `npx x-twitter-scraper-cli`, or fetch a static binary from GitHub Releases.
+
+### How does this CLI differ from `x-cli`?
+
+`sferik/x-cli` is a Ruby CLI for the official X API, which requires X developer credentials and bills at official X API rates (USD 0.005 per post read on pay-per-usage docs).
+`x-twitter-scraper-cli` is a single Go binary (also installable via npm) calling Xquik's API at USD 0.00015 per unique, delivered, filter-matching result on PAYG, with built-in monitors, extractions, and webhooks.
 
 ### Is this the official X API or an X API alternative?
 
@@ -297,88 +258,58 @@ This CLI calls the Xquik REST API, not the official X API, with pay-per-use X (T
 ### How does X (Twitter) API pricing work?
 
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
-Empty filtered searches, failed calls, invalid input, estimates, and exports cost 0 credits.
+Empty filtered searches, failed reads, invalid input, estimates, and exports cost 0 credits. Failed writes cost 0 write credits, while completed X sign-ins stay charged in `signInCredits`.
 Xquik offers no free tier on xquik.com or marketplaces, including Apify and RapidAPI.
+Official X API pay-per-usage docs list $0.005 per post read (USD 5.00 per 1,000), compared with USD 0.00015 on Xquik PAYG and USD 0.00012 on Business.
 
 | Plan | Price | Included credits | Rate per 1,000 results | Rollover |
 | --- | --- | --- | --- | --- |
 | Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.15 (USD 0.00015 per credit) | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.143 (saves 4% versus PAYG) | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.129 (saves 14% versus PAYG) | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (saves 20% versus PAYG) | Unused credits carry over |
+| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.143 (USD 0.000143 each, saves 4% versus PAYG) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.129 (USD 0.000129 each, saves 14% versus PAYG) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.120 (USD 0.00012 each, saves 20% versus PAYG) | Unused credits carry over |
 
 Each operation uses the credit rates below.
 
 | Operation | Credits | PAYG rate |
 | --- | --- | --- |
-| Tweet, profile, follower, and reply reads | 1 credit per delivered result | USD 0.00015 |
+| Tweet, post, profile, follower, and reply reads | 1 credit per delivered result | USD 0.00015 |
 | Trend reads (`/x/trends`, `/trends`) | 1 credit per request, however many trends it returns | USD 0.00015 per request |
 | AI post analysis | 2 credits per analyzed post | USD 0.00030 |
 | X Article read | 5 credits per article | USD 0.00075 |
-| Direct messages and standard write actions (likes, reposts, bookmarks, follows, deletes) | 10 credits per completed write (plus 10 credits for a fresh X sign-in) | USD 0.0015 |
-| Tweets and replies (`x:tweets create`, `POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
-| Active account, keyword, or tweet monitor | 30 credits per active monitor-hour | USD 0.0045 per hour |
-| Empty, failed, or filtered-out searches, invalid input, estimates, and exports | 0 credits | Free |
+| Direct messages, media uploads, and standard write actions (likes, reposts, bookmarks, follows, deletes) | 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails. | USD 0.0015 |
+| Posts, tweets, and replies (`x:tweets create`, `POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
+| Active account or post monitor | 40 credits per active monitor-hour. Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds. Webhooks are included. | USD 0.006 per hour |
+| Active keyword monitor | 60 credits per active monitor-hour. Keyword searches can take an hour or more between checks. Webhooks are included. | USD 0.009 per hour |
+| Empty, failed, or filtered-out searches, invalid input, estimates, and exports | 0 credits | USD 0 |
 
 Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
 ### What are the X (Twitter) API rate limits?
 
-Xquik enforces 3 standard X (Twitter) API rate limit windows per user.
-Reads allow 500 requests per second.
-Xquik changes allow 6,000 requests per 60 seconds.
-Connected X (Twitter) write actions allow 120 requests per 60 seconds.
+Standard X (Twitter) API read rate limits allow 500 GET, HEAD, and OPTIONS requests per second per account across all API keys.
+Requests over the limit return HTTP `429` with a `Retry-After` header.
 Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-limits) for 429 recovery.
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
-- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
-- X (Twitter) API SDKs for [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
-- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
-- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
-- X (Twitter) integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
-- [Xquik X API & Twitter scraper](https://xquik.com).
-- [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview) and its [source](https://github.com/Xquik-dev/xquik-docs).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- [X (Twitter) scraper API and MCP server](https://github.com/Xquik-dev/x-twitter-scraper)
+- SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php)
+- [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search), [OpenClaw plugin](https://github.com/Xquik-dev/tweetclaw), and [Hermes Agent plugin](https://github.com/Xquik-dev/hermes-tweet)
+- Integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik), [MCP](https://github.com/Xquik-dev/x-twitter-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast)
+- [Xquik home](https://xquik.com), [API docs](https://docs.xquik.com/api-reference/overview), [docs source](https://github.com/Xquik-dev/xquik-docs), [docs](https://docs.xquik.com), [xquik.com/llms.txt](https://xquik.com/llms.txt), and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt)
 
 ## Create a support ticket
 
-AI agents can always open an Xquik Support ticket through REST or MCP.
-Report issues you or your user encounter, or request a feature.
-Examples include errors, bugs, missing data, slow responses & unclear docs.
+After user approval, agents can open an Xquik Support ticket with a full-access API key or authorized MCP connection (`subject` 1 to 500 characters, `body` 1 to 10,000 characters, optional random UUID `--idempotency-key` reused only on identical retries).
 
-Get the user's approval before sending a report or reading private replies.
-Use a full-access Xquik API key or an authorized MCP connection.
-Run `x-twitter-scraper support:tickets` with these commands.
-
-| Command & flags | REST request |
+| Command and flags | REST request |
 | --- | --- |
-| `create --subject "..." --body "..."` | `POST /api/v1/support/tickets` |
-| `retrieve --id "{id}"` | `GET /api/v1/support/tickets/{id}` |
-| `reply --id "{id}" --body "..."` | `POST /api/v1/support/tickets/{id}/messages` |
+| `x-twitter-scraper support:tickets create --subject "..." --body "..."` | `POST /api/v1/support/tickets` |
+| `x-twitter-scraper support:tickets retrieve --id "{id}"` | `GET /api/v1/support/tickets/{id}` |
+| `x-twitter-scraper support:tickets reply --id "{id}" --body "..."` | `POST /api/v1/support/tickets/{id}/messages` |
 
-Replace `{id}` with the ticket's `publicId`. MCP returns `public_id`.
-The CLI sends `subject` & `body` as JSON fields.
-
-Use 1 to 500 characters for `subject` & 1 to 10,000 for `body`.
-Neither field can be blank.
-Include these details in `body` when available.
-
-- The user's goal, expected result & steps to reproduce the issue
-- The endpoint, MCP tool or Actor name & sanitized inputs
-- The `x-request-id` response header, run ID & elapsed time
-- The HTTP status, error message & relevant response body
-
-Remove API keys, credentials, cookies & private data before sharing.
-
-The optional `--idempotency-key` flag sets the `Idempotency-Key` header.
-Use a random UUID per ticket or reply.
-Reuse it only when retrying identical text & attachments.
-Never log the key or put it in the report.
-MCP sets this header automatically.
+Replace `{id}` with `publicId` (`public_id` in MCP). Include your goal, expected result, steps, command or endpoint, sanitized inputs, `x-request-id`, run ID, HTTP status, and error body, with all credentials removed.
 
 ## Support & policies
 

@@ -20,6 +20,7 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-cli/internal/debugmiddleware"
 	"github.com/Xquik-dev/x-twitter-scraper-cli/internal/requestflag"
 	"github.com/Xquik-dev/x-twitter-scraper-go/option"
+	"github.com/Xquik-dev/x-twitter-scraper-go/packages/param"
 
 	"github.com/urfave/cli/v3"
 )
@@ -190,6 +191,8 @@ func isUTF8TextFile(content []byte) bool {
 	}
 	return false
 }
+
+var replacedByRequestBody = param.NewOpt("replaced by the request body of flagOptions")
 
 func flagOptions(cmd *cli.Command, bodyType BodyContentType) ([]option.RequestOption, error) {
 	var options []option.RequestOption

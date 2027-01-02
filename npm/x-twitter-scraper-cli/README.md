@@ -7,11 +7,10 @@ This CLI calls the Xquik X (Twitter) data API.
 
 Use this X (Twitter) CLI, X CLI, and Twitter CLI to search tweets and posts, export X (Twitter) followers, and download Twitter video as JSON.
 Run X (Twitter) search, export Twitter followers, read profiles, and monitor X (Twitter) accounts in a terminal.
-Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit, USD 0.15 per 1,000), or down to USD 0.000119 (USD 0.119 per 1,000) on Business.
+Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit, USD 0.15 per 1,000), or down to USD 0.00012 (USD 0.120 per 1,000) on Business.
 Xquik offers no free tier on xquik.com or marketplaces.
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
-Public reads run on Xquik's own infrastructure and need no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -20,7 +19,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -104,13 +103,14 @@ It never covers tweet search (`GET /x/tweets/search`), user timelines (`GET /x/u
 | Sports (7) | `/x/sports/{league}/games`, `/x/sports/{league}/games/{id}`, `/x/sports/{league}/games/{id}/audience`, `/x/sports/{league}/games/{id}/box-score`, `/x/sports/{league}/games/{id}/plays`, `/x/sports/{league}/games/{id}/roster`, `/x/sports/{league}/games/{id}/player-props` | USD 0.00015 |
 
 For AI agents, connect to the remote X (Twitter) MCP server at `https://xquik.com/mcp` (`claude mcp add --transport http xquik https://xquik.com/mcp`) per the [MCP guide](https://docs.xquik.com/mcp/overview), or `https://docs.xquik.com/mcp` for docs search.
-Run `/mcp` in Claude Code to authenticate with OAuth 2.1, use OAuth 2.1 or `XQUIK_API_KEY` in Cursor and Windsurf, and use `XQUIK_API_KEY` only without OAuth 2.1 in Codex.
+Run `/mcp` in Claude Code to authenticate with OAuth 2.1, and use OAuth 2.1 or `XQUIK_API_KEY` in Cursor, Windsurf, and Codex.
+In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
 Read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt) for the full Xquik product and documentation index.
 
 ## Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` with `service_discontinued`.
-Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), with 0 credits billed on empty, failed, or filtered searches.
+Xquik is the cheapest active X (Twitter) API alternative at USD 0.00015 per unique, delivered, filter-matching result, with 0 credits billed on empty, failed, or filtered searches.
 Switch shell scripts directly to `x-twitter-scraper x:tweets search --q "..." --limit 20 --format json` or point REST calls to `https://xquik.com/api/v1` with the same `x-api-key` header and `next_cursor` pagination.
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
@@ -135,31 +135,31 @@ Run any command with `--help` to inspect flags.
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
-Empty filtered searches, failed calls, invalid input, estimates, and exports cost 0 credits.
+Empty filtered searches, failed reads, invalid input, estimates, and exports cost 0 credits. Failed writes cost 0 write credits, while completed X sign-ins stay charged in `signInCredits`.
 Xquik offers no free tier on xquik.com or marketplaces, including Apify and RapidAPI.
 
-| Plan | Price | Included credits | Rate per 1,000 results | Rollover |
+| Plan | Price | Included credits | Rate per result | Rollover |
 | --- | --- | --- | --- | --- |
-| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.15 (USD 0.00015 per credit) | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.143 (saves 4% versus PAYG) | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.129 (saves 14% versus PAYG) | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (saves 20% versus PAYG) | Unused credits carry over |
+| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 | Credits never expire |
+| Starter | USD 20 per month | 140,000 credits (140k) | USD 0.000143 (saves 4% versus PAYG) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits (770k) | USD 0.000129 (saves 14% versus PAYG) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.00012 (saves 20% versus PAYG) | Unused credits carry over |
 
 Public tweet, profile, follower, and reply reads cost 1 credit per delivered result (USD 0.00015 PAYG).
 Live trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
 Trend history (`x get-trends-history`) costs 1 credit per returned list, and trend locations (`x get-trend-locations`) cost 1 credit per returned location.
 AI post analysis costs 2 credits, and X Articles cost 5 credits.
-Direct messages and standard write actions cost 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails).
+Direct messages and standard write actions cost 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails.
 Tweets and replies cost 30 credits text-only (plus 2 credits per started media MB).
-Active monitors cost 30 credits per active monitor-hour.
+Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour.
 Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) before your first paid request.
 
 ## Questions
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads run on Xquik's own infrastructure and need only an Xquik API key or prepaid guest key.
-Connected X (Twitter) accounts serve only posting and write actions, such as publishing tweets, replies, likes, reposts, follows, and direct messages.
+No. Public reads need only an Xquik API key or a prepaid guest key.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Is this the official X API?
@@ -211,11 +211,11 @@ MCP sets this header automatically.
 [![X (Twitter) API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/en/benchmarks#speed)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13732/badge)](https://www.bestpractices.dev/projects/13732)
 
-- 84,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 84739 -->
+- 90,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 90758 -->
 - 24.2 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/en/benchmarks#speed)) <!-- trust:rest-p99 24197 -->
 - This repo meets the OpenSSF Best Practices passing criteria ([source](https://www.bestpractices.dev/projects/13732)) <!-- trust:openssf-x-twitter-scraper-cli 1 -->
 
-Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 

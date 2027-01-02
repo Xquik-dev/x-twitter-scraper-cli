@@ -156,7 +156,7 @@ func handleXProfileUpdateAvatar(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	params := xtwitterscraper.XProfileUpdateAvatarParams{}
+	params := xtwitterscraper.XProfileUpdateAvatarParams{URL: replacedByRequestBody}
 
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
@@ -191,7 +191,7 @@ func handleXProfileUpdateBanner(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	params := xtwitterscraper.XProfileUpdateBannerParams{}
+	params := xtwitterscraper.XProfileUpdateBannerParams{URL: replacedByRequestBody}
 
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))

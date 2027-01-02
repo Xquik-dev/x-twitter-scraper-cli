@@ -298,7 +298,26 @@ set -eu
 [ "$1" = publish ] || exit 97
 for argument in "$@"; do tarball="$argument"; done
 name="$(tar -xzOf "$tarball" package/package.json | jq -r .name)"
+case " $* " in
+  *" --dry-run "*)
+    echo "check $name" >>"$FAKE_LOGS/npm"
+    echo "npm http fetch GET https://actions.example.com/idtoken/private-run-path 200"
+    if [ "$name" = "${FAKE_NPM_REFUSES:-}" ]; then
+      echo "npm verbose oidc ${FAKE_NPM_ANSWER-Failed token exchange request with body message: not found}"
+      exit 0
+    fi
+    echo "npm verbose oidc Successfully retrieved and set token"
+    [ "$name" != "${FAKE_NPM_FAILS_CHECK:-}" ] || exit 1
+    exit 0
+    ;;
+esac
 echo "$*" >>"$FAKE_LOGS/publish-arguments"
+echo "publish $name" >>"$FAKE_LOGS/npm"
+if [ "$name" = "${FAKE_NPM_FAILS_UPLOAD:-}" ]; then
+  echo "npm error invalid identity token: eyJhbGciOiJub25lIn0.eyJzdWIiOiJ0ZXN0In0.test-signature" >&2
+  echo "npm error token npm_abcdefghijklmnopqrstuvwxyz0123456789" >&2
+  exit 1
+fi
 case "${NODE_AUTH_TOKEN:-}" in
   "") echo "$name with OIDC" ;;
   npm_test_token_for_release_npm) echo "$name with the fallback token" ;;
@@ -337,6 +356,73 @@ test_actions_ignore_a_static_token_and_keep_prereleases_off_latest() {
   assert_ends_with "$(log_of published)" "x-twitter-scraper-cli with OIDC" "the published packages"
   assert_contains "$(log_of publish-arguments)" "--tag next" "the publish arguments"
   assert_not_contains "$(log_of publish-arguments)$run_stdout$run_stderr" "$test_token" "the arguments and output"
+}
+
+test_actions_check_every_package_before_the_first_upload() {
+  prepare_npm
+  actions_env v1.2.3
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 0 "$run_status" "the exit code"
+  assert_equal "check check check check check check check check check check publish publish publish publish publish publish publish publish publish publish" \
+    "$(log_of npm | cut -d ' ' -f 1 | xargs)" "the npm calls"
+  assert_equal 10 "$(sort -u "$sandbox_logs/npm" | grep -c '^check ')" "the checked packages"
+  assert_not_contains "$run_stdout$run_stderr" "private-run-path" "the output"
+  assert_not_contains "$run_stdout$run_stderr" "npm verbose" "the output"
+}
+
+refuse_1_package() {
+  prepare_npm
+  actions_env v1.2.3
+  run_env+=("FAKE_NPM_REFUSES=x-twitter-scraper-cli-win32-ia32" "FAKE_NPM_ANSWER=$1")
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 1 "$run_status" "the exit code"
+  assert_equal "Nothing was published. npm did not confirm this workflow for x-twitter-scraper-cli-win32-ia32. Rerun once, and check Trusted Publishing on npm for each package that is named again." "$run_stderr" "stderr"
+  assert_contains "$run_stdout" "npm confirmed this workflow for x-twitter-scraper-cli." "stdout"
+  assert_not_contains "$run_stdout" "private answer" "stdout"
+  assert_equal "" "$(log_of publish-arguments)" "the npm publishes"
+}
+
+test_actions_publish_nothing_when_npm_refuses_1_package() {
+  refuse_1_package "Failed token exchange request with body message: private answer"
+}
+
+test_actions_count_an_answer_with_new_wording_as_refused() {
+  refuse_1_package "Successfully retrieved and set token for you"
+}
+
+test_actions_count_no_answer_as_refused() {
+  refuse_1_package ""
+}
+
+test_actions_count_a_failed_check_as_refused() {
+  prepare_npm
+  actions_env v1.2.3
+  run_env+=("FAKE_NPM_FAILS_CHECK=x-twitter-scraper-cli")
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 1 "$run_status" "the exit code"
+  assert_equal "Nothing was published. npm did not confirm this workflow for x-twitter-scraper-cli. Rerun once, and check Trusted Publishing on npm for each package that is named again." "$run_stderr" "stderr"
+  assert_equal "" "$(log_of publish-arguments)" "the npm publishes"
+}
+
+test_actions_stop_at_the_first_failed_upload() {
+  prepare_npm
+  actions_env v1.2.3
+  run_env+=("FAKE_NPM_FAILS_UPLOAD=x-twitter-scraper-cli-darwin-arm64")
+
+  run_in_repo bin/release-npm --github-actions
+
+  assert_equal 1 "$run_status" "the exit code"
+  assert_equal "npm did not take x-twitter-scraper-cli-darwin-arm64@1.2.3. Fix the errors above, then rerun to skip what npm has." "$run_stderr" "stderr"
+  assert_contains "$run_stdout" "npm error invalid identity token: ***
+npm error token ***" "stdout"
+  assert_equal "publish x-twitter-scraper-cli-darwin-x64
+publish x-twitter-scraper-cli-darwin-arm64" "$(log_of npm | grep '^publish')" "the uploads"
 }
 
 test_actions_refuse_a_different_commit_before_downloading_any_archive() {

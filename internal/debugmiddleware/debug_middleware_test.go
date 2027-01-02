@@ -53,6 +53,30 @@ func TestDebugMiddleware(t *testing.T) {
 
 	const secretToken = "secret-token"
 
+	t.Run("RedactsQueryValuesInTheLogOnly", func(t *testing.T) {
+		t.Parallel()
+
+		middleware, logBuf := setup()
+
+		const query = "session_id=" + secretToken + "&q=" + secretToken + "&empty=&flag"
+		req, err := http.NewRequest(http.MethodGet, "https://example.com/path?"+query, nil)
+		require.NoError(t, err)
+
+		var nextMiddlewareRan bool
+		_, err = middleware.Middleware()(req, func(req *http.Request) (*http.Response, error) {
+			nextMiddlewareRan = true
+
+			require.Equal(t, query, req.URL.RawQuery)
+
+			return &http.Response{}, nil
+		})
+
+		require.NoError(t, err)
+		require.True(t, nextMiddlewareRan)
+		require.Contains(t, logBuf.String(), "GET /path?session_id="+redactedPlaceholder+"&q="+redactedPlaceholder+"&empty="+redactedPlaceholder+"&flag ")
+		require.NotContains(t, logBuf.String(), secretToken)
+	})
+
 	t.Run("RedactsAuthorizationHeader", func(t *testing.T) {
 		t.Parallel()
 
@@ -219,7 +243,10 @@ func TestDebugMiddleware(t *testing.T) {
 		req.Header.Set("Cookie", "session="+secretToken+"-cookie")
 		req.Header.Set("X-Api-Key", secretToken+"-x-api-key")
 		req.Header.Set("Api-Key", secretToken+"-api-key")
+		req.Header.Set("Idempotency-Key", secretToken+"-idempotency-key")
+		req.Header.Set("Proxy-Authorization", "Basic "+secretToken+"-proxy-authorization")
 		header := http.Header{}
+		header.Set("Location", "https://example.com/"+secretToken+"-location")
 		header.Set("Set-Cookie", "session="+secretToken+"-set-cookie")
 		header.Set("Content-Type", "application/json")
 		responseBody := `{"secret":"` + secretToken + `-response-body"}`

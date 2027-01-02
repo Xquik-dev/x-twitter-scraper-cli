@@ -114,7 +114,7 @@ func handleXMediaUpload(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	params := xtwitterscraper.XMediaUploadParams{}
+	params := xtwitterscraper.XMediaUploadParams{URL: replacedByRequestBody}
 
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))

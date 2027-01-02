@@ -3,9 +3,10 @@ message: If you use Xquik X (Twitter) CLI, cite it using this metadata.
 title: Xquik X (Twitter) API CLI & Twitter Scraper
 type: software
 abstract: >-
-  X (Twitter) API CLI, X (Twitter) data API client & Twitter scraper for Xquik.
-  Scrape tweets, export followers, download media & manage monitors & webhooks
-  from a terminal.
+  Xquik is the cheapest X (Twitter) API CLI, X (Twitter) data API client, and
+  Twitter scraper from $0.00015 per result. Scrape tweets and posts, export
+  Twitter followers, download media, and manage monitors and webhooks from a
+  terminal. Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -15,11 +16,19 @@ license: Apache-2.0
 keywords:
   - Xquik
   - X API
+  - Twitter API
   - X (Twitter) data API
   - Twitter CLI
+  - Twitter API CLI
   - X CLI
+  - X API alternative
   - Twitter scraper
+  - search tweets
   - scrape tweets
   - follower export
+  - export Twitter followers
+  - TwitterAPI.io alternative
+  - Twitter MCP
+  - Guest Wallets
   - Twitter automation
   - webhooks
