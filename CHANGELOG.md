@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Automatically generate a plain 36-character lowercase UUID v4 `Idempotency-Key` header on non-GET/HEAD/OPTIONS/TRACE CLI commands when `--idempotency-key` is omitted, reused across automatic retries while preserving any explicit caller key.
+
 ## 0.14.0 (2026-12-24)
 
 This release adds 54 read commands across 5 new command groups (`x:broadcasts`, `x:communities:media`, `x:community-notes`, `x:spaces`, and `x:sports`) and 5 existing groups, and updates HTTP redirect handling, path ID validation, and `--debug` output on top of Go SDK `0.26.0`. All 124 commands from 0.13.6 keep their names, and every flag keeps its name, default, and required state.
