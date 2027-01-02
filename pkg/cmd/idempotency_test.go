@@ -105,7 +105,7 @@ func TestIdempotencyKeyMiddlewareEntropyError(t *testing.T) {
 	}
 	req.Header.Set("X-Stainless-Retry-Count", "0")
 	_, callErr := mw(req, func(*http.Request) (*http.Response, error) {
-		t.Fatalf("next should not be called on entropy error")
+		t.Error("next should not be called on entropy error")
 		return nil, nil
 	})
 	if callErr == nil || !strings.Contains(callErr.Error(), "entropy unavailable") {
