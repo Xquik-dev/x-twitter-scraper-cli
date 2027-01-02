@@ -5,9 +5,10 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This CLI calls the Xquik X (Twitter) data API.
 
-Use this X (Twitter) CLI to search tweets, export X (Twitter) followers, and download Twitter video as JSON.
-Run X (Twitter) search, read profiles, and monitor X (Twitter) accounts in a terminal.
-Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit).
+Use this X (Twitter) CLI, X CLI, and Twitter CLI to search tweets and posts, export X (Twitter) followers, and download Twitter video as JSON.
+Run X (Twitter) search, export Twitter followers, read profiles, and monitor X (Twitter) accounts in a terminal.
+Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit, USD 0.15 per 1,000), or down to USD 0.00012 (USD 0.120 per 1,000) on Business.
+Xquik offers no free tier on xquik.com or marketplaces.
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
 Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
@@ -102,6 +103,8 @@ It never covers tweet search (`GET /x/tweets/search`), user timelines (`GET /x/u
 | Sports (7) | `/x/sports/{league}/games`, `/x/sports/{league}/games/{id}`, `/x/sports/{league}/games/{id}/audience`, `/x/sports/{league}/games/{id}/box-score`, `/x/sports/{league}/games/{id}/plays`, `/x/sports/{league}/games/{id}/roster`, `/x/sports/{league}/games/{id}/player-props` | USD 0.00015 |
 
 For AI agents, connect to the remote X (Twitter) MCP server at `https://xquik.com/mcp` (`claude mcp add --transport http xquik https://xquik.com/mcp`) per the [MCP guide](https://docs.xquik.com/mcp/overview), or `https://docs.xquik.com/mcp` for docs search.
+Run `/mcp` in Claude Code to authenticate with OAuth 2.1, and use OAuth 2.1 or `XQUIK_API_KEY` in Cursor, Windsurf, and Codex.
+In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
 Read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt) for the full Xquik product and documentation index.
 
 ## Migrating from TwitterAPI.io
