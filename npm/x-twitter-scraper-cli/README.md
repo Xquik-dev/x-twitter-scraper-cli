@@ -10,7 +10,7 @@ Run X (Twitter) search, export Twitter followers, read profiles, and monitor X (
 Export any Twitter timeline, Twitter following list, or user profile with pay-as-you-go reads at USD 0.00015 per unique, delivered, filter-matching result (1 credit, USD 0.15 per 1,000), or down to USD 0.00012 (USD 0.120 per 1,000) on Business.
 Xquik offers no free tier on xquik.com or marketplaces.
 It is a pay-per-use X (Twitter) API alternative built on the [Xquik REST API](https://docs.xquik.com/api-reference/overview).
-Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -67,7 +67,7 @@ See [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-a
 
 ## Guest wallets, direct MPP & remote MCP
 
-Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund eligible public reads from USD 10 to USD 250 with no signup or Xquik account.
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund eligible reads from USD 10 to USD 250 with no signup or Xquik account.
 A guest wallet covers tweet search (`x:tweets search`), user timelines (`x:users retrieve-tweets`), profiles, replies, followers, communities, lists, trends, articles, and AI analysis at USD 0.00015 per credit on top-ups.
 Confirm the amount with the user before creating a checkout. A `401` or `402` response never starts a checkout.
 
@@ -145,7 +145,7 @@ Xquik offers no free tier on xquik.com or marketplaces, including Apify and Rapi
 | Pro | USD 99 per month | 770,000 credits (770k) | USD 0.000129 (saves 14% versus PAYG) | Unused credits carry over |
 | Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.00012 (saves 20% versus PAYG) | Unused credits carry over |
 
-Public tweet, profile, follower, and reply reads cost 1 credit per delivered result (USD 0.00015 PAYG).
+Tweet, profile, follower, and reply reads cost 1 credit per delivered result (USD 0.00015 PAYG).
 Live trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return (USD 0.00015 PAYG).
 Trend history (`x get-trends-history`) costs 1 credit per returned list, and trend locations (`x get-trend-locations`) cost 1 credit per returned location.
 AI post analysis costs 2 credits, and X Articles cost 5 credits.
@@ -158,7 +158,7 @@ Read the [billing guide](https://docs.xquik.com/guides/billing) or check [billin
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key or a prepaid guest key.
+No. Reads need only an Xquik API key or a prepaid guest key.
 Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 

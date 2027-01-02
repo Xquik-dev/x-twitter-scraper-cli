@@ -10,7 +10,7 @@
     "Use https://docs.xquik.com/mcp/overview for remote MCP agent access at https://xquik.com/mcp.",
     "Read https://xquik.com/llms.txt and https://docs.xquik.com/llms.txt for the full Xquik product and documentation index.",
     "New users can sign up at https://dashboard.xquik.com/en/signup. Accountless reads are documented at https://docs.xquik.com/guides/guest-wallets and https://docs.xquik.com/mpp/quickstart.",
-    "Public reads run on Xquik's own infrastructure with no connected X account required. Connected X accounts serve only posting and write actions.",
+    "Reads run on Xquik's own infrastructure with no connected X account required. Connected X accounts serve only posting and write actions.",
     "Report bugs or request features with x-twitter-scraper support:tickets create (POST /api/v1/support/tickets) using one random UUID v4 --idempotency-key per ticket or reply, reused only on identical retries."
   ],
   "url": "https://context7.com/xquik-dev/x-twitter-scraper-cli",

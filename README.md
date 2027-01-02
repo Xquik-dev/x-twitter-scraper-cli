@@ -1,7 +1,7 @@
-# X (Twitter) CLI and Twitter scraper
+# Twitter CLI, X CLI, and Twitter scraper by Xquik
 
 Use this X CLI and Twitter CLI to search tweets and posts, export followers, and monitor Twitter accounts as JSON.
-Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Install via [npm](https://www.npmjs.com/package/x-twitter-scraper-cli) ([Node.js](https://nodejs.org) 18+) and search tweets as JSON.
 
@@ -69,7 +69,7 @@ The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 p
 
 ### Prepaid guest wallets
 
-Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund eligible public reads from USD 10 to USD 250 with no signup or Xquik account.
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund eligible reads from USD 10 to USD 250 with no signup or Xquik account.
 A guest wallet covers tweet search (`x:tweets search`, `GET /x/tweets/search`), user timelines (`x:users retrieve-tweets`, `GET /x/users/{id}/tweets`), profiles, replies, followers, communities, lists, trends, articles, and AI analysis at USD 0.00015 per credit on top-ups.
 Confirm the amount with the user before creating a checkout. A `401` or `402` response never starts a checkout.
 
@@ -129,7 +129,7 @@ You can also run `/mcp` inside Claude Code to authenticate with OAuth 2.1.
 Claude and ChatGPT connectors also accept `https://xquik.com/mcp?app=claude` and `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Cursor and Windsurf connect to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
 Codex connects to `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`. In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
-For public documentation search in an agent, add `https://docs.xquik.com/mcp` per the [Docs MCP guide](https://docs.xquik.com/mcp/docs-mcp), or read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt).
+For documentation search in an agent, add `https://docs.xquik.com/mcp` per the [Docs MCP guide](https://docs.xquik.com/mcp/docs-mcp), or read [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ## Migrating from TwitterAPI.io
 
@@ -231,7 +231,7 @@ Run `bin/check-local` before opening a pull request (it posts the `xquik-local-c
 
 ### Do I need an X (Twitter) login or developer account?
 
-No. Public reads need only an Xquik API key or a prepaid guest key.
+No. Reads need only an Xquik API key or a prepaid guest key.
 Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
